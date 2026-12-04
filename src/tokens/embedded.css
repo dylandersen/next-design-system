@@ -1,0 +1,20 @@
+/* ==========================================================================
+   Salesforce Next Design System - Embedded Profile (Live Apps & MCP Apps)
+   Use this stylesheet when rendering a screen inside a host shell or iframe.
+   Enforces embedded profile rules: no full-viewport shell reset, transparent
+   or inherited canvas, respects host data-skin/data-mode/data-density.
+   ========================================================================== */
+[data-sfnxt-profile="embedded"] {
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-feature-settings: var(--font-features);
+  min-height: auto;
+  box-sizing: border-box;
+}
+
+[data-sfnxt-profile="embedded"] *,
+[data-sfnxt-profile="embedded"] *::before,
+[data-sfnxt-profile="embedded"] *::after {
+  box-sizing: border-box;
+}

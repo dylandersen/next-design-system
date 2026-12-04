@@ -1,0 +1,1036 @@
+/* ==========================================================================
+   Salesforce Next Design System - Skins, Palettes & Elevations
+   5 unified multi-team skins x 2 modes (light/dark)
+   + 7 accent palettes (mist, salesforce, vivid, earth, aurora, dusk, mono)
+   + 4 card elevation levels (flat, soft, lifted, floating)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. Base Mist Palette (placed before skins so skin-native palettes win when
+      mist is selected, while explicit non-mist palettes below override all)
+   -------------------------------------------------------------------------- */
+[data-mode="light"][data-pal="mist"],
+[data-theme="light"][data-pal="mist"] {
+  --blue: #3a5b86;
+  --green: #3d6b55;
+  --amber: #86672f;
+  --violet: #5d5486;
+  --rose: #9a5252;
+  --teal: #2f6e6e;
+}
+
+[data-mode="dark"][data-pal="mist"],
+[data-theme="dark"][data-pal="mist"] {
+  --blue: #a7bedb;
+  --green: #8fbfa3;
+  --amber: #d6b98c;
+  --violet: #b9b0d9;
+  --rose: #d4a5a5;
+  --teal: #93c4c4;
+}
+
+/* --------------------------------------------------------------------------
+   1. SKIN: Salesforce Next (data-skin="next")
+   Exact active production mapping from salesforce.css: crisp white/cool-gray
+   light + deep obsidian dark, subtle 1px borders, clean 16px-20px cards.
+   -------------------------------------------------------------------------- */
+[data-skin="next"][data-mode="light"],
+[data-skin="next"][data-theme="light"],
+[data-skin="next"]:not([data-mode]):not([data-theme]) {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --raise: #f3f5f7;
+  --hover: #e4e8ec;
+  --line: #e1e5e9;
+  --line2: #cdd3d9;
+  --fg: #0e1216;
+  --fg2: #3e4851;
+  --mute: #58616a;
+  --dim: #8a939c;
+
+  --blue: #3a5b86;
+  --green: #3d6b55;
+  --amber: #86672f;
+  --violet: #5d5486;
+  --rose: #9a5252;
+  --teal: #2f6e6e;
+
+  --glass: rgba(255, 255, 255, 0.9);
+  --card-bd: #eceff2;
+  --card-sh: none;
+  --shadow-menu: 0 10px 28px -8px rgba(30, 40, 70, 0.18);
+  --shadow-overlay: 0 26px 62px -14px rgba(30, 40, 70, 0.22);
+
+  --lg-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(246, 248, 251, 0.48));
+  --lg-edge: rgba(16, 24, 40, 0.07);
+  --lg-rim: rgba(255, 255, 255, 1);
+  --lg-in:
+    inset 0 1px 0.5px rgba(255, 255, 255, 1),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.85),
+    inset 0 -14px 24px -14px rgba(255, 255, 255, 0.7),
+    inset 0 0 0 0.5px rgba(16, 24, 40, 0.05);
+  --lg-sh:
+    0 1px 2px rgba(16, 24, 40, 0.08),
+    0 8px 20px -6px rgba(30, 40, 70, 0.16),
+    0 40px 90px -20px rgba(30, 40, 70, 0.34),
+    0 70px 140px -40px rgba(30, 40, 70, 0.2);
+
+  --sfnxt-shell: #f7f9fb;
+  --sfnxt-shell-2: #edf0f4;
+  --sfnxt-shell-3: #e1e5eb;
+  --sfnxt-on: #0e1216;
+  --sfnxt-on-2: #58616a;
+  --sfnxt-r-card: 18px;
+  --sfnxt-r-item: 14px;
+  --sfnxt-r-ctl: 12px;
+  --sfnxt-r-row: 10px;
+}
+
+[data-skin="next"][data-mode="dark"],
+[data-skin="next"][data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0a0c0e;
+  --panel: #0e1113;
+  --raise: #15181a;
+  --hover: #1d2124;
+  --line: #1b1f22;
+  --line2: #262b2f;
+  --fg: #eceef0;
+  --fg2: #b3bcc5;
+  --mute: #8a939c;
+  --dim: #5f6a72;
+
+  --blue: #a7bedb;
+  --green: #8fbfa3;
+  --amber: #d6b98c;
+  --violet: #b9b0d9;
+  --rose: #d4a5a5;
+  --teal: #93c4c4;
+
+  --glass: rgba(14, 17, 19, 0.88);
+  --card-bd: #1b1f22;
+  --card-sh: none;
+  --shadow-menu: 0 16px 48px rgba(0, 0, 0, 0.28);
+  --shadow-overlay: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 30px 80px -24px rgba(0, 0, 0, 0.5);
+
+  --lg-fill: linear-gradient(180deg, rgba(34, 40, 48, 0.46), rgba(16, 19, 24, 0.38));
+  --lg-edge: rgba(255, 255, 255, 0.14);
+  --lg-rim: rgba(255, 255, 255, 0.32);
+  --lg-in:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.1),
+    inset 0 -14px 24px -16px rgba(255, 255, 255, 0.16);
+  --lg-sh:
+    0 1px 1px rgba(0, 0, 0, 0.22),
+    0 8px 18px -6px rgba(0, 0, 0, 0.42),
+    0 40px 84px -18px rgba(0, 0, 0, 0.72),
+    0 70px 140px -40px rgba(0, 0, 0, 0.5);
+
+  --sfnxt-shell: #0e1113;
+  --sfnxt-shell-2: #15181a;
+  --sfnxt-shell-3: #1d2124;
+  --sfnxt-on: #eceef0;
+  --sfnxt-on-2: #8a939c;
+  --sfnxt-r-card: 18px;
+  --sfnxt-r-item: 14px;
+  --sfnxt-r-ctl: 12px;
+  --sfnxt-r-row: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   2. SKIN: Next Salesforce v7 Obsidian & Liquid Glass (data-skin="obsidian")
+   Deeper glass surfaces, 20px squircle cards, pill primary actions, chromatic
+   glass rims, heightened ambient shadow.
+   -------------------------------------------------------------------------- */
+[data-skin="obsidian"][data-mode="light"],
+[data-skin="obsidian"][data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f4f6fa;
+  --panel: rgba(255, 255, 255, 0.86);
+  --raise: #ebeff5;
+  --hover: #dfe5ee;
+  --line: rgba(16, 24, 40, 0.09);
+  --line2: rgba(16, 24, 40, 0.16);
+  --fg: #0b0e14;
+  --fg2: #353f4d;
+  --mute: #576374;
+  --dim: #8490a1;
+
+  --blue: #345b96;
+  --green: #2f7056;
+  --amber: #8f6828;
+  --violet: #5d4f94;
+  --rose: #a14b58;
+  --teal: #276f73;
+
+  --glass: rgba(255, 255, 255, 0.76);
+  --card-bd: rgba(16, 24, 40, 0.08);
+  --card-sh:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 6px rgba(16, 24, 40, 0.05),
+    0 18px 40px -14px rgba(30, 40, 70, 0.18);
+  --shadow-menu: 0 14px 36px -8px rgba(24, 34, 62, 0.22);
+  --shadow-overlay:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 32px 76px -18px rgba(24, 34, 62, 0.28);
+
+  --lg-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(242, 246, 252, 0.56));
+  --lg-edge: rgba(16, 24, 40, 0.1);
+  --lg-rim: rgba(255, 255, 255, 1);
+  --lg-rim-cool: rgba(105, 165, 255, 0.65);
+  --lg-rim-warm: rgba(255, 145, 200, 0.58);
+  --lg-in:
+    inset 0 1px 0.5px rgba(255, 255, 255, 1),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.9),
+    inset 0 -16px 28px -14px rgba(130, 180, 255, 0.18),
+    inset 0 0 0 0.5px rgba(16, 24, 40, 0.06);
+  --lg-sh:
+    0 2px 4px rgba(16, 24, 40, 0.08),
+    0 12px 28px -8px rgba(30, 40, 70, 0.18),
+    0 44px 96px -22px rgba(30, 40, 70, 0.32);
+
+  --sfnxt-shell: #eef1f7;
+  --sfnxt-shell-2: #e3e8f1;
+  --sfnxt-shell-3: #d6deea;
+  --sfnxt-on: #0b0e14;
+  --sfnxt-on-2: #576374;
+  --sfnxt-r-card: 20px;
+  --sfnxt-r-surface: 24px;
+  --sfnxt-r-work: 28px;
+  --sfnxt-r-item: 16px;
+  --sfnxt-r-ctl: 999px;
+  --sfnxt-r-row: 12px;
+}
+
+[data-skin="obsidian"][data-mode="dark"],
+[data-skin="obsidian"][data-theme="dark"],
+[data-skin="obsidian"]:not([data-mode]):not([data-theme]) {
+  color-scheme: dark;
+
+  --bg: #07090b;
+  --panel: #0e1217;
+  --raise: #161b22;
+  --hover: #1f2630;
+  --line: rgba(255, 255, 255, 0.08);
+  --line2: rgba(255, 255, 255, 0.15);
+  --fg: #f1f4f8;
+  --fg2: #b9c3cf;
+  --mute: #8894a3;
+  --dim: #5d6876;
+
+  --blue: #9fc0f0;
+  --green: #83cca5;
+  --amber: #e2be86;
+  --violet: #bfb2eb;
+  --rose: #e3a2ad;
+  --teal: #85d1cf;
+
+  --glass: rgba(14, 18, 24, 0.78);
+  --card-bd: rgba(255, 255, 255, 0.1);
+  --card-sh:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 6px rgba(0, 0, 0, 0.36),
+    0 22px 50px -14px rgba(0, 0, 0, 0.65);
+  --shadow-menu: 0 20px 54px rgba(0, 0, 0, 0.48);
+  --shadow-overlay:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 36px 90px -20px rgba(0, 0, 0, 0.72);
+
+  --lg-fill: linear-gradient(180deg, rgba(38, 46, 58, 0.56), rgba(14, 18, 24, 0.44));
+  --lg-edge: rgba(255, 255, 255, 0.16);
+  --lg-rim: rgba(255, 255, 255, 0.38);
+  --lg-rim-cool: rgba(130, 185, 255, 0.62);
+  --lg-rim-warm: rgba(255, 160, 210, 0.54);
+  --lg-in:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.12),
+    inset 0 -16px 28px -16px rgba(130, 185, 255, 0.2);
+  --lg-sh:
+    0 1px 2px rgba(0, 0, 0, 0.32),
+    0 12px 26px -6px rgba(0, 0, 0, 0.56),
+    0 46px 96px -18px rgba(0, 0, 0, 0.8),
+    0 76px 150px -40px rgba(0, 0, 0, 0.6);
+
+  --sfnxt-shell: #0b0e12;
+  --sfnxt-shell-2: #141920;
+  --sfnxt-shell-3: #1d242e;
+  --sfnxt-on: #f1f4f8;
+  --sfnxt-on-2: #8894a3;
+  --sfnxt-r-card: 20px;
+  --sfnxt-r-surface: 24px;
+  --sfnxt-r-work: 28px;
+  --sfnxt-r-item: 16px;
+  --sfnxt-r-ctl: 999px;
+  --sfnxt-r-row: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   3. SKIN: AIforce UI Kit / SLDS+ / PA Skin (data-skin="slds")
+   Salesforce #0176d3 primary action & focus, #032d60 deep navy shell, #edf0f7
+   work surface in light / #1c2938 navy dark, 12px cards, 3:1 crisp borders.
+   -------------------------------------------------------------------------- */
+[data-skin="slds"][data-mode="light"],
+[data-skin="slds"][data-theme="light"],
+[data-skin="slds"]:not([data-mode]):not([data-theme]) {
+  color-scheme: light;
+
+  --bg: #edf0f7;
+  --panel: #ffffff;
+  --raise: #f3f6fb;
+  --hover: #e3eaf5;
+  --line: #c9d4e3;
+  --line2: #74859c;
+  --fg: #181818;
+  --fg2: #3e4756;
+  --mute: #5c6778;
+  --dim: #748194;
+
+  --blue: #0176d3;
+  --green: #2e844a;
+  --amber: #a96404;
+  --violet: #7f3ed6;
+  --rose: #ba0517;
+  --teal: #0b827c;
+
+  --glass: rgba(255, 255, 255, 0.94);
+  --card-bd: #c9d4e3;
+  --card-sh: 0 1px 3px rgba(3, 45, 96, 0.08);
+  --shadow-menu: 0 8px 24px -4px rgba(3, 45, 96, 0.16);
+  --shadow-overlay: 0 22px 54px -12px rgba(3, 45, 96, 0.24);
+
+  --lg-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(237, 240, 247, 0.82));
+  --lg-edge: rgba(1, 118, 211, 0.18);
+  --lg-rim: rgba(255, 255, 255, 0.95);
+  --lg-in: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --lg-sh: 0 4px 16px -4px rgba(3, 45, 96, 0.14), 0 18px 40px -12px rgba(3, 45, 96, 0.18);
+
+  --sfnxt-shell: #032d60;
+  --sfnxt-shell-2: #063c7a;
+  --sfnxt-shell-3: #0b4c96;
+  --sfnxt-on: #ffffff;
+  --sfnxt-on-2: #b9d2ee;
+
+  --action-primary-bg: #0176d3;
+  --action-primary-fg: #ffffff;
+  --sfnxt-focus: #0176d3;
+  --sfnxt-focus-shell: #58b8ff;
+  --sfnxt-halo: rgba(1, 118, 211, 0.22);
+
+  --sfnxt-r-work: 16px;
+  --sfnxt-r-surface: 16px;
+  --sfnxt-r-card: 12px;
+  --sfnxt-r-item: 10px;
+  --sfnxt-r-ctl: 8px;
+  --sfnxt-r-row: 8px;
+}
+
+[data-skin="slds"][data-mode="dark"],
+[data-skin="slds"][data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #1c2938;
+  --panel: #233346;
+  --raise: #2a3d52;
+  --hover: #334a63;
+  --line: #384f69;
+  --line2: #6683a3;
+  --fg: #f2f6fb;
+  --fg2: #c5d4e6;
+  --mute: #95abc4;
+  --dim: #6f86a1;
+
+  --blue: #78b0fd;
+  --green: #45c65a;
+  --amber: #fe9339;
+  --violet: #b78dfa;
+  --rose: #fe8aa7;
+  --teal: #3bc0b3;
+
+  --glass: rgba(24, 38, 54, 0.9);
+  --card-bd: #384f69;
+  --card-sh: 0 2px 6px rgba(4, 14, 28, 0.34);
+  --shadow-menu: 0 14px 36px rgba(4, 14, 28, 0.46);
+  --shadow-overlay: 0 28px 68px -14px rgba(4, 14, 28, 0.62);
+
+  --lg-fill: linear-gradient(180deg, rgba(35, 51, 70, 0.78), rgba(20, 32, 46, 0.72));
+  --lg-edge: rgba(120, 176, 253, 0.22);
+  --lg-rim: rgba(180, 214, 255, 0.28);
+  --lg-in: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --lg-sh: 0 8px 24px -6px rgba(4, 14, 28, 0.52), 0 28px 60px -16px rgba(4, 14, 28, 0.68);
+
+  --sfnxt-shell: #0c1d33;
+  --sfnxt-shell-2: #132a47;
+  --sfnxt-shell-3: #1b385c;
+  --sfnxt-on: #f2f6fb;
+  --sfnxt-on-2: #9cb8d9;
+
+  --action-primary-bg: #1b96ff;
+  --action-primary-fg: #061424;
+  --sfnxt-focus: #78b0fd;
+  --sfnxt-focus-shell: #78b0fd;
+  --sfnxt-halo: rgba(120, 176, 253, 0.28);
+
+  --sfnxt-r-work: 16px;
+  --sfnxt-r-surface: 16px;
+  --sfnxt-r-card: 12px;
+  --sfnxt-r-item: 10px;
+  --sfnxt-r-ctl: 8px;
+  --sfnxt-r-row: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   4. SKIN: Colourfield / Bobforce (data-skin="colourfield")
+   Warm paper oklch(0.975 0.012 90) light / oklch(0.15 0.01 270) dark, bold
+   oklch cobalt/tomato/sun/forest/plum/sky fills, borderless 24px-28px cards.
+   -------------------------------------------------------------------------- */
+[data-skin="colourfield"][data-mode="light"],
+[data-skin="colourfield"][data-theme="light"],
+[data-skin="colourfield"]:not([data-mode]):not([data-theme]) {
+  color-scheme: light;
+
+  --bg: oklch(0.975 0.012 90);
+  --panel: oklch(0.93 0.018 88);
+  --raise: oklch(0.89 0.02 88);
+  --hover: oklch(0.85 0.022 88);
+  --line: oklch(0.88 0.02 88);
+  --line2: oklch(0.16 0.01 90);
+  --fg: oklch(0.16 0.01 90);
+  --fg2: oklch(0.30 0.01 90);
+  --mute: oklch(0.40 0.01 90);
+  --dim: oklch(0.45 0.01 90);
+
+  --blue: oklch(0.46 0.21 264);
+  --green: oklch(0.38 0.09 155);
+  --amber: oklch(0.70 0.16 88);
+  --violet: oklch(0.42 0.14 330);
+  --rose: oklch(0.52 0.17 25);
+  --teal: oklch(0.52 0.13 215);
+
+  --glass: oklch(0.975 0.012 90 / 0.88);
+  --card-bd: transparent;
+  --card-sh: none;
+  --shadow-menu: 0 12px 32px -10px oklch(0.2 0.02 90 / 0.22);
+  --shadow-overlay: 0 24px 60px -16px oklch(0.16 0.01 90 / 0.3);
+
+  --lg-fill: linear-gradient(180deg, oklch(0.985 0.01 90 / 0.78), oklch(0.94 0.015 88 / 0.66));
+  --lg-edge: oklch(0.16 0.01 90 / 0.09);
+  --lg-rim: oklch(1 0 0 / 0.9);
+  --lg-in: inset 0 1px 0 oklch(1 0 0 / 0.85);
+  --lg-sh: 0 12px 32px -10px oklch(0.18 0.02 90 / 0.2);
+
+  /* Dark editorial shell paired with warm paper canvas */
+  --sfnxt-shell: oklch(0.16 0.01 90);
+  --sfnxt-shell-2: oklch(0.24 0.012 90);
+  --sfnxt-shell-3: oklch(0.30 0.012 90);
+  --sfnxt-on: oklch(0.975 0.012 90);
+  --sfnxt-on-2: oklch(0.76 0.012 90);
+
+  /* Signature Colourfield bold oklch agent fills */
+  --sfnxt-cobalt: oklch(0.46 0.21 264);
+  --sfnxt-cobalt-on: oklch(0.99 0.005 90);
+  --sfnxt-edge-cobalt: oklch(0.46 0.21 264);
+
+  --sfnxt-tomato: oklch(0.70 0.19 33);
+  --sfnxt-tomato-on: oklch(0.16 0.01 90);
+  --sfnxt-edge-tomato: color-mix(in oklab, oklch(0.70 0.19 33) 84%, oklch(0 0 0));
+
+  --sfnxt-sun: oklch(0.88 0.17 95);
+  --sfnxt-sun-on: oklch(0.16 0.01 90);
+  --sfnxt-edge-sun: color-mix(in oklab, oklch(0.88 0.17 95) 58%, oklch(0.15 0.02 90));
+
+  --sfnxt-forest: oklch(0.38 0.09 155);
+  --sfnxt-forest-on: oklch(0.99 0.005 90);
+  --sfnxt-edge-forest: oklch(0.38 0.09 155);
+
+  --sfnxt-plum: oklch(0.42 0.14 330);
+  --sfnxt-plum-on: oklch(0.99 0.005 90);
+  --sfnxt-edge-plum: oklch(0.42 0.14 330);
+
+  --sfnxt-sky: oklch(0.80 0.10 230);
+  --sfnxt-sky-on: oklch(0.16 0.01 90);
+  --sfnxt-edge-sky: color-mix(in oklab, oklch(0.80 0.10 230) 76%, oklch(0.15 0.02 230));
+
+  --sfnxt-risk: oklch(0.52 0.17 25);
+  --sfnxt-risk-on: oklch(0.99 0.005 90);
+  --sfnxt-risk-text: oklch(0.46 0.17 25);
+  --sfnxt-risk-soft: oklch(0.95 0.03 25);
+
+  --sfnxt-focus: oklch(0.16 0.01 90);
+  --sfnxt-focus-shell: oklch(0.88 0.17 95);
+  --border-card: transparent;
+
+  --sfnxt-r-work: 28px;
+  --sfnxt-r-surface: 28px;
+  --sfnxt-r-card: 24px;
+  --sfnxt-r-item: 18px;
+  --sfnxt-r-ctl: 999px;
+  --sfnxt-r-row: 12px;
+}
+
+[data-skin="colourfield"][data-mode="dark"],
+[data-skin="colourfield"][data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: oklch(0.15 0.01 270);
+  --panel: oklch(0.23 0.012 270);
+  --raise: oklch(0.28 0.012 270);
+  --hover: oklch(0.33 0.014 270);
+  --line: oklch(0.30 0.012 270);
+  --line2: oklch(0.96 0.01 90);
+  --fg: oklch(0.96 0.01 90);
+  --fg2: oklch(0.86 0.01 90);
+  --mute: oklch(0.78 0.01 90);
+  --dim: oklch(0.72 0.01 90);
+
+  --blue: oklch(0.62 0.18 264);
+  --green: oklch(0.65 0.12 155);
+  --amber: oklch(0.82 0.16 93);
+  --violet: oklch(0.64 0.15 330);
+  --rose: oklch(0.72 0.16 25);
+  --teal: oklch(0.72 0.10 230);
+
+  --glass: oklch(0.20 0.012 270 / 0.86);
+  --card-bd: transparent;
+  --card-sh: none;
+  --shadow-menu: 0 16px 42px rgba(0, 0, 0, 0.45);
+  --shadow-overlay: 0 28px 68px -16px rgba(0, 0, 0, 0.6);
+
+  --lg-fill: linear-gradient(180deg, oklch(0.26 0.014 270 / 0.72), oklch(0.17 0.01 270 / 0.62));
+  --lg-edge: oklch(0.96 0.01 90 / 0.14);
+  --lg-rim: oklch(0.96 0.01 90 / 0.28);
+  --lg-in: inset 0 1px 0 oklch(0.96 0.01 90 / 0.2);
+  --lg-sh: 0 16px 44px -12px rgba(0, 0, 0, 0.62);
+
+  --sfnxt-shell: oklch(0.12 0.01 270);
+  --sfnxt-shell-2: oklch(0.20 0.012 270);
+  --sfnxt-shell-3: oklch(0.26 0.012 270);
+  --sfnxt-on: oklch(0.96 0.01 90);
+  --sfnxt-on-2: oklch(0.76 0.01 90);
+
+  /* Dark Colourfield bold oklch agent fills */
+  --sfnxt-cobalt: oklch(0.40 0.20 264);
+  --sfnxt-cobalt-on: oklch(0.99 0.005 90);
+  --sfnxt-edge-cobalt: oklch(0.62 0.18 264);
+
+  --sfnxt-tomato: oklch(0.64 0.19 33);
+  --sfnxt-tomato-on: oklch(0.13 0.01 90);
+  --sfnxt-edge-tomato: oklch(0.70 0.19 33);
+
+  --sfnxt-sun: oklch(0.82 0.16 93);
+  --sfnxt-sun-on: oklch(0.14 0.01 90);
+  --sfnxt-edge-sun: oklch(0.82 0.16 93);
+
+  --sfnxt-forest: oklch(0.33 0.08 155);
+  --sfnxt-forest-on: oklch(0.99 0.005 90);
+  --sfnxt-edge-forest: oklch(0.62 0.11 155);
+
+  --sfnxt-plum: oklch(0.38 0.13 330);
+  --sfnxt-plum-on: oklch(0.99 0.005 90);
+  --sfnxt-edge-plum: oklch(0.62 0.14 330);
+
+  --sfnxt-sky: oklch(0.72 0.10 230);
+  --sfnxt-sky-on: oklch(0.14 0.01 90);
+  --sfnxt-edge-sky: oklch(0.72 0.10 230);
+
+  --sfnxt-risk: oklch(0.70 0.15 25);
+  --sfnxt-risk-on: oklch(0.15 0.01 90);
+  --sfnxt-risk-text: oklch(0.78 0.13 25);
+  --sfnxt-risk-soft: oklch(0.70 0.15 25 / 0.18);
+
+  --sfnxt-focus: oklch(0.88 0.17 95);
+  --sfnxt-focus-shell: oklch(0.88 0.17 95);
+  --border-card: transparent;
+
+  --sfnxt-r-work: 28px;
+  --sfnxt-r-surface: 28px;
+  --sfnxt-r-card: 24px;
+  --sfnxt-r-item: 18px;
+  --sfnxt-r-ctl: 999px;
+  --sfnxt-r-row: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   5. SKIN: Prism Monochrome-Spectrum (data-skin="spectrum")
+   Warm paper #f6f5f1 light / #12141c dark, #14161f foreground, crisp hairline
+   borders, 2px --sfnxt-spectrum indigo-cyan-amber active accent stripe.
+   -------------------------------------------------------------------------- */
+[data-skin="spectrum"][data-mode="light"],
+[data-skin="spectrum"][data-theme="light"],
+[data-skin="spectrum"]:not([data-mode]):not([data-theme]) {
+  color-scheme: light;
+
+  --bg: #f6f5f1;
+  --panel: #ffffff;
+  --raise: #eeece6;
+  --hover: #e4e1d9;
+  --line: #dfddd5;
+  --line2: #c6c3b8;
+  --fg: #14161f;
+  --fg2: #3b3f52;
+  --mute: #616578;
+  --dim: #8b8f9f;
+
+  --blue: #4f46e5;
+  --green: #0f766e;
+  --amber: #b45309;
+  --violet: #6d28d9;
+  --rose: #be123c;
+  --teal: #0891b2;
+
+  --glass: rgba(246, 245, 241, 0.88);
+  --card-bd: #dfddd5;
+  --card-sh: 0 1px 2px rgba(20, 22, 31, 0.04);
+  --shadow-menu: 0 10px 28px -8px rgba(20, 22, 31, 0.14);
+  --shadow-overlay: 0 24px 56px -14px rgba(20, 22, 31, 0.2);
+
+  --lg-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(246, 245, 241, 0.65));
+  --lg-edge: rgba(20, 22, 31, 0.09);
+  --lg-rim: rgba(255, 255, 255, 0.96);
+  --lg-in: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --lg-sh: 0 10px 28px -8px rgba(20, 22, 31, 0.16);
+
+  --sfnxt-shell: #efeee9;
+  --sfnxt-shell-2: #e5e3dc;
+  --sfnxt-shell-3: #dad7ce;
+  --sfnxt-on: #14161f;
+  --sfnxt-on-2: #616578;
+
+  --sfnxt-spectrum: linear-gradient(90deg, #4f46e5 0%, #06b6d4 52%, #f59e0b 100%);
+  --sfnxt-spectrum-h: 2px;
+
+  --sfnxt-r-work: 20px;
+  --sfnxt-r-surface: 18px;
+  --sfnxt-r-card: 14px;
+  --sfnxt-r-item: 12px;
+  --sfnxt-r-ctl: 10px;
+  --sfnxt-r-row: 8px;
+}
+
+[data-skin="spectrum"][data-mode="dark"],
+[data-skin="spectrum"][data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #12141c;
+  --panel: #181b26;
+  --raise: #202433;
+  --hover: #292f42;
+  --line: #272c3d;
+  --line2: #3b4259;
+  --fg: #f3f4f8;
+  --fg2: #c2c7d6;
+  --mute: #8c92a8;
+  --dim: #62687d;
+
+  --blue: #818cf8;
+  --green: #2dd4bf;
+  --amber: #fbbf24;
+  --violet: #a78bfa;
+  --rose: #fb7185;
+  --teal: #22d3ee;
+
+  --glass: rgba(24, 27, 38, 0.86);
+  --card-bd: #272c3d;
+  --card-sh: 0 1px 3px rgba(0, 0, 0, 0.28);
+  --shadow-menu: 0 16px 40px rgba(0, 0, 0, 0.44);
+  --shadow-overlay: 0 28px 68px -16px rgba(0, 0, 0, 0.62);
+
+  --lg-fill: linear-gradient(180deg, rgba(34, 39, 54, 0.66), rgba(18, 20, 28, 0.56));
+  --lg-edge: rgba(255, 255, 255, 0.12);
+  --lg-rim: rgba(255, 255, 255, 0.28);
+  --lg-in: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --lg-sh: 0 14px 36px -8px rgba(0, 0, 0, 0.58);
+
+  --sfnxt-shell: #0e1017;
+  --sfnxt-shell-2: #181b26;
+  --sfnxt-shell-3: #222738;
+  --sfnxt-on: #f3f4f8;
+  --sfnxt-on-2: #8c92a8;
+
+  --sfnxt-spectrum: linear-gradient(90deg, #818cf8 0%, #22d3ee 52%, #fbbf24 100%);
+  --sfnxt-spectrum-h: 2px;
+
+  --sfnxt-r-work: 20px;
+  --sfnxt-r-surface: 18px;
+  --sfnxt-r-card: 14px;
+  --sfnxt-r-item: 12px;
+  --sfnxt-r-ctl: 10px;
+  --sfnxt-r-row: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   6. SKIN: Salesforce PA (data-skin="pa")
+   Radix Slate cool surfaces (#f6f5f8 light, #101a27 dark), #0176d3/#7fc8ff
+   Salesforce Blue primary action & focus, 12px cards. Placed before accent
+   palettes so non-mist palette overrides work cleanly on PA too.
+   -------------------------------------------------------------------------- */
+[data-skin="pa"][data-mode="light"],
+[data-skin="pa"][data-theme="light"],
+[data-skin="pa"]:not([data-mode]):not([data-theme]),
+[data-design-skin="pa"][data-mode="light"] {
+  color-scheme: light;
+
+  --bg: #f6f5f8;
+  --panel: #ffffff;
+  --raise: #f0f0f3;
+  --hover: #e8e8ec;
+  --line: #d9d9e0;
+  --line2: #cdced6;
+  --fg: #1c2024;
+  --fg2: #444952;
+  --mute: #60646c;
+  --dim: #7b8089;
+
+  --blue: #0176d3;
+  --green: #2e844a;
+  --amber: #a96404;
+  --violet: #7f3ed6;
+  --rose: #ba0517;
+  --teal: #0b827c;
+
+  --glass: rgba(255, 255, 255, 0.88);
+  --card-bd: #d9d9e0;
+  --card-sh: 0 1px 2px rgba(28, 32, 36, 0.05);
+  --shadow-menu: 0 10px 28px -8px rgba(28, 32, 36, 0.16);
+  --shadow-overlay: 0 24px 56px -14px rgba(28, 32, 36, 0.22);
+
+  --lg-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(246, 245, 248, 0.68));
+  --lg-edge: rgba(1, 118, 211, 0.14);
+  --lg-rim: rgba(255, 255, 255, 0.96);
+  --lg-in: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 0 0 0.5px rgba(28, 32, 36, 0.05);
+  --lg-sh: 0 1px 2px rgba(28, 32, 36, 0.06), 0 12px 32px -10px rgba(1, 118, 211, 0.16);
+
+  --sfnxt-shell: #edf0f7;
+  --sfnxt-shell-2: #e4f0fc;
+  --sfnxt-shell-3: #d6e8fb;
+  --sfnxt-on: #1c2024;
+  --sfnxt-on-2: #60646c;
+  --sfnxt-fg-shell: #1c2024;
+  --sfnxt-fg-shell-muted: #60646c;
+  --sfnxt-work: #f6f5f8;
+  --sfnxt-card: #ffffff;
+  --sfnxt-soft: #f0f0f3;
+  --sfnxt-soft-2: #e8e8ec;
+  --sfnxt-well: #ececf1;
+  --sfnxt-fg: #1c2024;
+  --sfnxt-fg-2: #444952;
+  --sfnxt-fg-3: #60646c;
+  --sfnxt-sub: #60646c;
+  --sfnxt-sub-2: #444952;
+  --sfnxt-line: #d9d9e0;
+  --sfnxt-line-2: #cdced6;
+  --sfnxt-focus: #0176d3;
+  --sfnxt-focus-shell: #0176d3;
+  --sfnxt-r-card: 12px;
+  --sfnxt-r-surface: 16px;
+  --action-primary-bg: #0176d3;
+  --action-primary-hover: #0158a6;
+  --action-primary-fg: #ffffff;
+  --surface-page: var(--sfnxt-work);
+  --surface-panel: var(--sfnxt-card);
+  --surface-card: var(--sfnxt-card);
+  --surface-raised: var(--sfnxt-soft);
+  --surface-muted: var(--sfnxt-soft);
+  --surface-hover: #e8e8ec;
+  --text-primary: var(--sfnxt-fg);
+  --text-secondary: var(--sfnxt-fg-2);
+  --text-muted: var(--sfnxt-fg-3);
+  --border-subtle: var(--sfnxt-line);
+  --border-strong: var(--sfnxt-line-2);
+  --sfnxt-rail-bg: #edf0f7;
+  --sfnxt-rail-fg: #1c2024;
+  --sfnxt-rail-muted: #60646c;
+  --sfnxt-inv-bg: #1c2024;
+  --sfnxt-inv-fg: #ffffff;
+}
+
+[data-skin="pa"][data-mode="dark"],
+[data-skin="pa"][data-theme="dark"],
+[data-design-skin="pa"][data-mode="dark"] {
+  color-scheme: dark;
+
+  --bg: #101a27;
+  --panel: #1c2938;
+  --raise: #223245;
+  --hover: #2d4057;
+  --line: rgba(255, 255, 255, 0.12);
+  --line2: rgba(180, 218, 246, 0.24);
+  --fg: #e0e8f1;
+  --fg2: #c2d1e0;
+  --mute: #a1b1c3;
+  --dim: #7c91a8;
+
+  --blue: #7fc8ff;
+  --green: #45c65a;
+  --amber: #fe9339;
+  --violet: #b78dfa;
+  --rose: #fe8aa7;
+  --teal: #3bc0b3;
+
+  --glass: rgba(23, 35, 49, 0.88);
+  --card-bd: rgba(255, 255, 255, 0.12);
+  --card-sh: 0 1px 3px rgba(0, 0, 0, 0.32);
+  --shadow-menu: 0 14px 36px rgba(0, 0, 0, 0.45);
+  --shadow-overlay: 0 26px 64px -14px rgba(0, 0, 0, 0.62);
+
+  --lg-fill: linear-gradient(180deg, rgba(34, 50, 69, 0.74), rgba(16, 26, 39, 0.66));
+  --lg-edge: rgba(127, 200, 255, 0.2);
+  --lg-rim: rgba(180, 218, 246, 0.28);
+  --lg-in: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+  --lg-sh: 0 2px 6px rgba(0, 0, 0, 0.34), 0 18px 46px -14px rgba(0, 0, 0, 0.66);
+
+  --sfnxt-shell: #172331;
+  --sfnxt-shell-2: #24374d;
+  --sfnxt-shell-3: #304761;
+  --sfnxt-on: #e0e8f1;
+  --sfnxt-on-2: #a1b1c3;
+  --sfnxt-fg-shell: #e0e8f1;
+  --sfnxt-fg-shell-muted: #a1b1c3;
+  --sfnxt-work: #101a27;
+  --sfnxt-card: #1c2938;
+  --sfnxt-soft: #223245;
+  --sfnxt-soft-2: #2d4057;
+  --sfnxt-well: #152130;
+  --sfnxt-fg: #e0e8f1;
+  --sfnxt-fg-2: #c2d1e0;
+  --sfnxt-fg-3: #a1b1c3;
+  --sfnxt-sub: #a1b1c3;
+  --sfnxt-sub-2: #c2d1e0;
+  --sfnxt-line: rgba(255, 255, 255, 0.12);
+  --sfnxt-line-2: rgba(180, 218, 246, 0.24);
+  --sfnxt-focus: #7fc8ff;
+  --sfnxt-focus-shell: #7fc8ff;
+  --sfnxt-r-card: 12px;
+  --sfnxt-r-surface: 16px;
+  --action-primary-bg: #7fc8ff;
+  --action-primary-hover: #a6daff;
+  --action-primary-fg: #0b1929;
+  --surface-page: var(--sfnxt-work);
+  --surface-panel: var(--sfnxt-card);
+  --surface-card: var(--sfnxt-card);
+  --surface-raised: var(--sfnxt-soft);
+  --surface-muted: var(--sfnxt-soft);
+  --surface-hover: #2d4057;
+  --text-primary: var(--sfnxt-fg);
+  --text-secondary: var(--sfnxt-fg-2);
+  --text-muted: var(--sfnxt-fg-3);
+  --border-subtle: var(--sfnxt-line);
+  --border-strong: var(--sfnxt-line-2);
+  --sfnxt-rail-bg: #172331;
+  --sfnxt-rail-fg: #e0e8f1;
+  --sfnxt-rail-muted: #a1b1c3;
+  --sfnxt-inv-bg: #f1f5f9;
+  --sfnxt-inv-fg: #101a27;
+}
+
+/* --------------------------------------------------------------------------
+   7. ACCENT PALETTES (6 explicit overrides after skins + mist above = 7 total)
+   Exact light & dark values from salesforce.css.
+   -------------------------------------------------------------------------- */
+[data-pal]:not([data-pal="mist"]) {
+  --sfnxt-cobalt: var(--blue);
+  --sfnxt-cobalt-on: var(--bg);
+  --sfnxt-edge-cobalt: var(--blue);
+  --sfnxt-forest: var(--green);
+  --sfnxt-forest-on: var(--bg);
+  --sfnxt-edge-forest: var(--green);
+  --sfnxt-sun: var(--amber);
+  --sfnxt-sun-on: var(--bg);
+  --sfnxt-edge-sun: var(--amber);
+  --sfnxt-plum: var(--violet);
+  --sfnxt-plum-on: var(--bg);
+  --sfnxt-edge-plum: var(--violet);
+  --sfnxt-tomato: var(--teal);
+  --sfnxt-tomato-on: var(--bg);
+  --sfnxt-edge-tomato: var(--teal);
+  --sfnxt-sky: color-mix(in oklab, var(--blue) 74%, var(--teal) 26%);
+  --sfnxt-sky-on: var(--bg);
+  --sfnxt-edge-sky: color-mix(in oklab, var(--blue) 74%, var(--teal) 26%);
+}
+
+/* Salesforce */
+[data-mode="dark"][data-pal="salesforce"],
+[data-theme="dark"][data-pal="salesforce"] {
+  --blue: #78b0fd;
+  --green: #45c65a;
+  --amber: #fe9339;
+  --violet: #b78dfa;
+  --rose: #fe8aa7;
+  --teal: #3bc0b3;
+}
+
+[data-mode="light"][data-pal="salesforce"],
+[data-theme="light"][data-pal="salesforce"] {
+  --blue: #0176d3;
+  --green: #2e844a;
+  --amber: #a96404;
+  --violet: #7f3ed6;
+  --rose: #ba0517;
+  --teal: #0b827c;
+}
+
+/* Vivid */
+[data-mode="dark"][data-pal="vivid"],
+[data-theme="dark"][data-pal="vivid"] {
+  --blue: #7cb2ff;
+  --green: #5fd394;
+  --amber: #ffbe5c;
+  --violet: #ad94fb;
+  --rose: #ff8a9c;
+  --teal: #4fd6c8;
+}
+
+[data-mode="light"][data-pal="vivid"],
+[data-theme="light"][data-pal="vivid"] {
+  --blue: #2f6fe0;
+  --green: #1f9256;
+  --amber: #b06f12;
+  --violet: #6a4bd6;
+  --rose: #d0435d;
+  --teal: #11857c;
+}
+
+/* Earth */
+[data-mode="dark"][data-pal="earth"],
+[data-theme="dark"][data-pal="earth"] {
+  --blue: #93abc2;
+  --green: #a4b78c;
+  --amber: #d6a66c;
+  --violet: #b89db9;
+  --rose: #cc8f7f;
+  --teal: #93b8ae;
+}
+
+[data-mode="light"][data-pal="earth"],
+[data-theme="light"][data-pal="earth"] {
+  --blue: #46607a;
+  --green: #56703f;
+  --amber: #8f5f22;
+  --violet: #6b4f6e;
+  --rose: #93503f;
+  --teal: #3f6c62;
+}
+
+/* Aurora */
+[data-mode="dark"][data-pal="aurora"],
+[data-theme="dark"][data-pal="aurora"] {
+  --blue: oklch(0.8 0.11 255);
+  --green: oklch(0.84 0.12 170);
+  --amber: oklch(0.84 0.11 65);
+  --violet: oklch(0.78 0.13 295);
+  --rose: oklch(0.8 0.12 350);
+  --teal: oklch(0.84 0.1 205);
+}
+
+[data-mode="light"][data-pal="aurora"],
+[data-theme="light"][data-pal="aurora"] {
+  --blue: oklch(0.52 0.17 262);
+  --green: oklch(0.55 0.13 165);
+  --amber: oklch(0.58 0.14 55);
+  --violet: oklch(0.52 0.19 295);
+  --rose: oklch(0.56 0.19 0);
+  --teal: oklch(0.55 0.11 210);
+}
+
+/* Dusk */
+[data-mode="dark"][data-pal="dusk"],
+[data-theme="dark"][data-pal="dusk"] {
+  --blue: oklch(0.79 0.09 275);
+  --green: oklch(0.83 0.1 145);
+  --amber: oklch(0.83 0.12 50);
+  --violet: oklch(0.77 0.12 320);
+  --rose: oklch(0.78 0.14 15);
+  --teal: oklch(0.82 0.08 195);
+}
+
+[data-mode="light"][data-pal="dusk"],
+[data-theme="light"][data-pal="dusk"] {
+  --blue: oklch(0.5 0.14 275);
+  --green: oklch(0.54 0.12 145);
+  --amber: oklch(0.58 0.15 45);
+  --violet: oklch(0.5 0.17 325);
+  --rose: oklch(0.55 0.19 18);
+  --teal: oklch(0.53 0.09 200);
+}
+
+/* Mono */
+[data-mode="dark"][data-pal="mono"],
+[data-theme="dark"][data-pal="mono"] {
+  --blue: #b8c3d1;
+  --green: #b7c7bc;
+  --amber: #d3c4a8;
+  --violet: #c3bfd6;
+  --rose: #d2bcbc;
+  --teal: #b6cbcb;
+}
+
+[data-mode="light"][data-pal="mono"],
+[data-theme="light"][data-pal="mono"] {
+  --blue: #4a5868;
+  --green: #4d5f53;
+  --amber: #6e6046;
+  --violet: #5a566e;
+  --rose: #6e5252;
+  --teal: #4b6262;
+}
+
+/* --------------------------------------------------------------------------
+   7. CARD ELEVATION LEVELS (flat, soft, lifted, floating)
+   Exact light & dark shadow values from salesforce.css.
+   -------------------------------------------------------------------------- */
+[data-mode="light"][data-elev="flat"],
+[data-mode="dark"][data-elev="flat"],
+[data-theme="light"][data-elev="flat"],
+[data-theme="dark"][data-elev="flat"] {
+  --card-sh: none;
+  --sfnxt-e-1: none;
+}
+
+[data-mode="light"][data-elev="soft"],
+[data-theme="light"][data-elev="soft"] {
+  --card-sh: 0 1px 2px rgba(16, 24, 40, 0.04), 0 2px 10px rgba(16, 24, 40, 0.05);
+  --sfnxt-e-1: var(--card-sh);
+}
+
+[data-mode="dark"][data-elev="soft"],
+[data-theme="dark"][data-elev="soft"] {
+  --card-sh: 0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 14px rgba(0, 0, 0, 0.18);
+  --sfnxt-e-1: var(--card-sh);
+}
+
+[data-mode="light"][data-elev="lifted"],
+[data-theme="light"][data-elev="lifted"] {
+  --card-sh: 0 1px 2px rgba(16, 24, 40, 0.05), 0 14px 32px -10px rgba(16, 24, 40, 0.16);
+  --sfnxt-e-1: var(--card-sh);
+}
+
+[data-mode="dark"][data-elev="lifted"],
+[data-theme="dark"][data-elev="lifted"] {
+  --card-sh: 0 2px 4px rgba(0, 0, 0, 0.3), 0 16px 36px -8px rgba(0, 0, 0, 0.45);
+  --sfnxt-e-1: var(--card-sh);
+}
+
+[data-mode="light"][data-elev="floating"],
+[data-theme="light"][data-elev="floating"] {
+  --card-bd: rgba(16, 24, 40, 0.07);
+  --card-sh: 0 2px 4px rgba(16, 24, 40, 0.04), 0 24px 48px -14px rgba(16, 24, 40, 0.22);
+  --sfnxt-e-1: var(--card-sh);
+}
+
+[data-mode="dark"][data-elev="floating"],
+[data-theme="dark"][data-elev="floating"] {
+  --card-bd: rgba(255, 255, 255, 0.07);
+  --card-sh: 0 2px 6px rgba(0, 0, 0, 0.3), 0 28px 56px -12px rgba(0, 0, 0, 0.55);
+  --sfnxt-e-1: var(--card-sh);
+}
+
+/* Scoped SchemeIsland (local light or dark island inside any parent theme) */
+[data-scheme-island] {
+  background-color: var(--surface-page);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--sfnxt-r-card);
+}

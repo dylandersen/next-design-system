@@ -1,0 +1,36 @@
+# Salesforce Next Design System (`@salesforce/next-design-system`)
+
+> 171 components, 313 tokens, 6 skins (next, pa, obsidian, slds, colourfield, spectrum), 7 palettes, 4 elevations, 2 densities.
+
+## Non-negotiable rules
+- Tokens only (`--sfnxt-*` and semantic vars). Zero raw hex/`rgb()`/`hsl()` in component code.
+- Agent color = ownership (`AgentPicture`, `AgentOrb`, left edge). Status = neutral glyph + word; `--sfnxt-risk` only for `failed`/`attention`.
+- Safe action first: `Cancel`/`Decline` always precedes destructive or approval actions.
+- Data honesty: never render a failed read as `0`. Use `Provenance`, `SourceError`, `Unavailable`, `Stat`, or `ChartFrame`.
+- Loader timing: <300ms nothing, 300ms-2s `Skeleton`/`Spinner`, >2s `Progress` (use `Loading`).
+- Destructive ladder: undoable -> `Toast` with Undo; irreversible -> `ConfirmDialog` (verb + count); high-stakes -> `ConfirmDialog` with `requirePhrase`.
+- Agent runtime safety: annotate with `agentConfirm`, `agentSecret`, `agentHidden` (`data-agent-confirm/secret/hidden`).
+- Embedded profile (Live Apps / MCP Apps): wrap in `<Page embedded>` or `<AutoHeightFrame>`, no `AppShell` or `h1`.
+
+## Component catalog by layer
+- **parts** (37): ActivityFeed, AgentPicture, AuthCard, Callout, Chip, ChipPair, CodeBlock, CommandLine, EmptyState, ErrorPage, FirstRun, GroupHeader, JsonView, KeyValueList, KindLabel, ListRow, PageHead, Pagination, PriorityGlyph, Provenance, QueryState, Receipt, SavedViews, SearchField, SettingsLayout, SetupSteps, SkeletonRows, SourceChip, SourceError, Stat, StatusGlyph, StatusWord, Table, TableBar, TableToolbar, ToolRow, Unavailable
+- **patterns** (43): AgentMemoryPanel, AgentOrb, AgentPresenceCard, ApprovalGate, ArtifactCard, AskCard, AskDock, Board, ChangeReview, CheckList, CitationChip, ContextBudgetMeter, CoordinatingGroup, DelegationGraph, DelegationScopeCard, DraftCard, EvalScorecard, ExchangeInspector, FlushKpiStrip, FollowUps, GroundedAnswer, GuardrailPolicyCard, Handoff, HeartbeatStrip, HumanEscalationCard, LivenessRing, Milestone, OrbStack, ReadinessChecklist, ReasoningTrace, RunTimeline, SchemaForm, SegmentedGateBar, StepsSummary, SuggestionCard, TaskCard, ThinkingLine, ToolPlanTimeline, ToolStep, TurnHead, TurnStatusPill, VerdictStatusPanel, WidgetShell
+- **primitives** (56): AnnouncerProvider, Badge, Banner, Breadcrumb, Button, Card, Checkbox, ChoiceGroup, Combobox, CommandPalette, ConfirmDialog, CopyButton, CopyField, Count, DatePicker, Dialog, Drawer, DueDate, ErrorSummary, Field, Form, FormBar, FormSection, HoverCard, IconButton, InlineConfirm, Input, Kbd, KeyCap, Loading, Meter, NumberInput, OperatorLockedBadge, Popover, PopoverConfirm, Progress, RadioCardGroup, RadioGroup, RichTooltip, SaveBar, SegmentedControl, Select, Sheet, ShortcutsSheet, Skeleton, Slider, Spinner, StatusDot, Switch, Tabs, Textarea, ThemedOverlayPortal, ToastCard, ToastProvider, Tooltip, WordReveal
+- **layout** (13): AppShell, AutoHeightFrame, Box, DetailPanel, Grid, Page, PaneLayout, PreviewFrame, Sidebar, SideNav, Split, Stack, TopBar
+- **charts** (20): BarChart, ChartFrame, D3AreaChart, D3BarChart, D3DonutChart, D3ForceGraph, D3FunnelChart, D3GaugeChart, D3Heatmap, D3Histogram, D3LineChart, D3RadarChart, D3Sankey, D3ScatterPlot, D3Sparkline, D3Treemap, Donut, LineChart, Sparkline, Waterfall
+- **tokens** (2): DesignSystemProvider, SchemeIsland
+
+## Not in the kit (do not invent imports)
+- **file upload / dropzone**: Compose Progress with a native file input; keep domain upload handlers in the app until graduated.
+- **virtualized spreadsheet / editable data grid**: Table supports sorting, selection, expansion, and optimistic states, but not virtualization or inline cell editing.
+- **date range picker / time picker**: DatePicker selects a single YYYY-MM-DD date; pair two DatePickers for a range.
+- **rich-text / WYSIWYG editor**: Use Textarea for plain input and CodeBlock / JsonView for structured technical views.
+- **geographic choropleth map**: Use D3Treemap, D3Heatmap (with explicit values), or D3BarChart for regional breakdowns; bring topojson/d3-geo in the host app for cartographic maps.
+
+## CLI commands
+- `sfnxt list --card` — print compact API card for prompts
+- `sfnxt search "<query>"` — search components by name, layer, or prop
+- `sfnxt info <Name> --json` — inspect exact props and import path
+- `sfnxt lint <dir> --strict` — check raw colors, unknown tokens, and embedded rules
+- `sfnxt doctor <dir>` — report `/* Kit gap: ... */` comments
+- `sfnxt contrast` — inspect WCAG 2.x contrast audit across all 6 skins

@@ -1,0 +1,29 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "allowImportingTsExtensions": false
+  },
+  "include": [
+    "src/vite-env.d.ts",
+    "src/index.ts",
+    "src/contracts.ts",
+    "src/tokens/**/*",
+    "src/layout/**/*",
+    "src/primitives/**/*",
+    "src/parts/**/*",
+    "src/charts/**/*",
+    "src/patterns/**/*"
+  ],
+  "exclude": [
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/showcase/**/*",
+    "src/main.tsx",
+    "src/test-setup.ts"
+  ]
+}

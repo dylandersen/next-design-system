@@ -1,0 +1,132 @@
+{
+  "name": "@salesforce/next-design-system",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Salesforce Next Design System & Component Library: --sfnxt-* tokens, 6 skins, 145 accessible components, WCAG contrast checks, machine-readable contract, sfnxt CLI, and interactive Studio.",
+  "license": "UNLICENSED",
+  "bin": {
+    "sfnxt": "./cli/sfnxt.mjs"
+  },
+  "main": "./src/index.ts",
+  "module": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens": "./src/tokens/index.ts",
+    "./layout": "./src/layout/index.ts",
+    "./primitives": "./src/primitives/index.ts",
+    "./parts": "./src/parts/index.ts",
+    "./charts": "./src/charts/index.ts",
+    "./patterns": "./src/patterns/index.ts",
+    "./styles/tokens.css": "./src/tokens/tokens.css",
+    "./styles/skins.css": "./src/tokens/skins.css",
+    "./styles/embedded.css": "./src/tokens/embedded.css",
+    "./styles/all.css": "./src/styles/all.css",
+    "./contract.json": "./contract/contract.json",
+    "./tokens.json": "./generated/tokens.json",
+    "./manifest.json": "./generated/manifest.json",
+    "./studio": "./src/showcase/index.ts"
+  },
+  "publishConfig": {
+    "main": "./dist/index.js",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./tokens": {
+        "types": "./dist/tokens/index.d.ts",
+        "import": "./dist/tokens/index.js"
+      },
+      "./layout": {
+        "types": "./dist/layout/index.d.ts",
+        "import": "./dist/layout/index.js"
+      },
+      "./primitives": {
+        "types": "./dist/primitives/index.d.ts",
+        "import": "./dist/primitives/index.js"
+      },
+      "./parts": {
+        "types": "./dist/parts/index.d.ts",
+        "import": "./dist/parts/index.js"
+      },
+      "./charts": {
+        "types": "./dist/charts/index.d.ts",
+        "import": "./dist/charts/index.js"
+      },
+      "./patterns": {
+        "types": "./dist/patterns/index.d.ts",
+        "import": "./dist/patterns/index.js"
+      },
+      "./styles/tokens.css": "./dist/styles/tokens.css",
+      "./styles/skins.css": "./dist/styles/skins.css",
+      "./styles/embedded.css": "./dist/styles/embedded.css",
+      "./styles/all.css": "./dist/styles/all.css",
+      "./contract.json": "./contract/contract.json",
+      "./tokens.json": "./generated/tokens.json",
+      "./manifest.json": "./generated/manifest.json"
+    }
+  },
+  "files": [
+    "dist/",
+    "cli/",
+    "contract/",
+    "generated/",
+    "docs/",
+    "README.md",
+    "AGENTS.md"
+  ],
+  "scripts": {
+    "dev": "vite --port 5179",
+    "preview": "vite preview --port 5179",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "guard:colors": "node scripts/color-guard.mjs",
+    "tokens:gen": "node scripts/build-tokens.mjs",
+    "contract:gen": "node scripts/build-contract.mjs",
+    "docs:all": "npm run tokens:gen && npm run contract:gen",
+    "build:lib": "tsc -p tsconfig.lib.json && vite build --config vite.lib.config.ts && npm run tokens:gen",
+    "build:studio": "vite build",
+    "build": "npm run build:lib",
+    "clean": "rm -rf dist dist-studio tsconfig.tsbuildinfo",
+    "gate": "npm run typecheck && npm run guard:colors && npm run docs:all && npm run test && npm run build:lib && npm run build:studio",
+    "sfnxt": "node cli/sfnxt.mjs"
+  },
+  "peerDependencies": {
+    "lucide-react": ">=0.469.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@types/d3": "^7.4.3",
+    "@types/d3-sankey": "^0.12.5",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.5",
+    "@vitejs/plugin-react": "^6.1.1",
+    "jsdom": "^26.1.0",
+    "lucide-react": "^1.48.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "typescript": "^7.0.2",
+    "vite": "^8.2.2",
+    "vitest": "^5.0.3"
+  },
+  "engines": {
+    "node": ">=24.11.0"
+  },
+  "dependencies": {
+    "d3": "^7.9.2",
+    "d3-sankey": "^0.12.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dylandersen/next-design-system.git"
+  }
+}

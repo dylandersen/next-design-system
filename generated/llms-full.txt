@@ -1,0 +1,1582 @@
+# Salesforce Next Design System (`@salesforce/next-design-system`)
+
+> 171 components, 313 tokens, 6 skins (next, pa, obsidian, slds, colourfield, spectrum), 7 palettes, 4 elevations, 2 densities.
+
+## Non-negotiable rules
+- Tokens only (`--sfnxt-*` and semantic vars). Zero raw hex/`rgb()`/`hsl()` in component code.
+- Agent color = ownership (`AgentPicture`, `AgentOrb`, left edge). Status = neutral glyph + word; `--sfnxt-risk` only for `failed`/`attention`.
+- Safe action first: `Cancel`/`Decline` always precedes destructive or approval actions.
+- Data honesty: never render a failed read as `0`. Use `Provenance`, `SourceError`, `Unavailable`, `Stat`, or `ChartFrame`.
+- Loader timing: <300ms nothing, 300ms-2s `Skeleton`/`Spinner`, >2s `Progress` (use `Loading`).
+- Destructive ladder: undoable -> `Toast` with Undo; irreversible -> `ConfirmDialog` (verb + count); high-stakes -> `ConfirmDialog` with `requirePhrase`.
+- Agent runtime safety: annotate with `agentConfirm`, `agentSecret`, `agentHidden` (`data-agent-confirm/secret/hidden`).
+- Embedded profile (Live Apps / MCP Apps): wrap in `<Page embedded>` or `<AutoHeightFrame>`, no `AppShell` or `h1`.
+
+## Component catalog by layer
+- **parts** (37): ActivityFeed, AgentPicture, AuthCard, Callout, Chip, ChipPair, CodeBlock, CommandLine, EmptyState, ErrorPage, FirstRun, GroupHeader, JsonView, KeyValueList, KindLabel, ListRow, PageHead, Pagination, PriorityGlyph, Provenance, QueryState, Receipt, SavedViews, SearchField, SettingsLayout, SetupSteps, SkeletonRows, SourceChip, SourceError, Stat, StatusGlyph, StatusWord, Table, TableBar, TableToolbar, ToolRow, Unavailable
+- **patterns** (43): AgentMemoryPanel, AgentOrb, AgentPresenceCard, ApprovalGate, ArtifactCard, AskCard, AskDock, Board, ChangeReview, CheckList, CitationChip, ContextBudgetMeter, CoordinatingGroup, DelegationGraph, DelegationScopeCard, DraftCard, EvalScorecard, ExchangeInspector, FlushKpiStrip, FollowUps, GroundedAnswer, GuardrailPolicyCard, Handoff, HeartbeatStrip, HumanEscalationCard, LivenessRing, Milestone, OrbStack, ReadinessChecklist, ReasoningTrace, RunTimeline, SchemaForm, SegmentedGateBar, StepsSummary, SuggestionCard, TaskCard, ThinkingLine, ToolPlanTimeline, ToolStep, TurnHead, TurnStatusPill, VerdictStatusPanel, WidgetShell
+- **primitives** (56): AnnouncerProvider, Badge, Banner, Breadcrumb, Button, Card, Checkbox, ChoiceGroup, Combobox, CommandPalette, ConfirmDialog, CopyButton, CopyField, Count, DatePicker, Dialog, Drawer, DueDate, ErrorSummary, Field, Form, FormBar, FormSection, HoverCard, IconButton, InlineConfirm, Input, Kbd, KeyCap, Loading, Meter, NumberInput, OperatorLockedBadge, Popover, PopoverConfirm, Progress, RadioCardGroup, RadioGroup, RichTooltip, SaveBar, SegmentedControl, Select, Sheet, ShortcutsSheet, Skeleton, Slider, Spinner, StatusDot, Switch, Tabs, Textarea, ThemedOverlayPortal, ToastCard, ToastProvider, Tooltip, WordReveal
+- **layout** (13): AppShell, AutoHeightFrame, Box, DetailPanel, Grid, Page, PaneLayout, PreviewFrame, Sidebar, SideNav, Split, Stack, TopBar
+- **charts** (20): BarChart, ChartFrame, D3AreaChart, D3BarChart, D3DonutChart, D3ForceGraph, D3FunnelChart, D3GaugeChart, D3Heatmap, D3Histogram, D3LineChart, D3RadarChart, D3Sankey, D3ScatterPlot, D3Sparkline, D3Treemap, Donut, LineChart, Sparkline, Waterfall
+- **tokens** (2): DesignSystemProvider, SchemeIsland
+
+## Not in the kit (do not invent imports)
+- **file upload / dropzone**: Compose Progress with a native file input; keep domain upload handlers in the app until graduated.
+- **virtualized spreadsheet / editable data grid**: Table supports sorting, selection, expansion, and optimistic states, but not virtualization or inline cell editing.
+- **date range picker / time picker**: DatePicker selects a single YYYY-MM-DD date; pair two DatePickers for a range.
+- **rich-text / WYSIWYG editor**: Use Textarea for plain input and CodeBlock / JsonView for structured technical views.
+- **geographic choropleth map**: Use D3Treemap, D3Heatmap (with explicit values), or D3BarChart for regional breakdowns; bring topojson/d3-geo in the host app for cartographic maps.
+
+## CLI commands
+- `sfnxt list --card` — print compact API card for prompts
+- `sfnxt search "<query>"` — search components by name, layer, or prop
+- `sfnxt info <Name> --json` — inspect exact props and import path
+- `sfnxt lint <dir> --strict` — check raw colors, unknown tokens, and embedded rules
+- `sfnxt doctor <dir>` — report `/* Kit gap: ... */` comments
+- `sfnxt contrast` — inspect WCAG 2.x contrast audit across all 6 skins
+
+## Component API Reference
+
+### ActivityFeed
+- Import: `import { ActivityFeed } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/ContentParts.tsx`
+  - `items: ActivityFeedItem[]`
+  - `className?: string`
+
+### AgentMemoryPanel
+- Import: `import { AgentMemoryPanel } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/AgenticPatterns.tsx`
+  - `title?: string`
+  - `entries: AgentMemoryEntry[]`
+  - `onTogglePin?: (id: string) => void`
+  - `onForget?: (id: string) => void`
+  - `className?: string`
+
+### AgentOrb
+- Import: `import { AgentOrb } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/AgentPresence.tsx`
+  - `initials: string`
+  - `color: AgentColor`
+  - `size?: 'sm' | 'md' | 'lg'`
+  - `live?: boolean`
+  - `label?: string`
+
+### AgentPicture
+- Import: `import { AgentPicture } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/StatusParts.tsx`
+  - `initials: string`
+  - `name: string`
+  - `color?: AgentColor`
+  - `size?: 24 | 28 | 34 | 40 | 48`
+  - `status?: StatusKind`
+  - `variant?: 'swatch' | 'orb'`
+  - `className?: string`
+
+### AgentPresenceCard
+- Import: `import { AgentPresenceCard } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/AgentPresenceCard.tsx`
+  - `agent: AgentIdentity`
+  - `activeTask?: string`
+  - `lastRun?: string`
+  - `onOpen?: () => void`
+  - `selected?: boolean`
+  - `className?: string`
+
+### AnnouncerProvider
+- Import: `import { AnnouncerProvider } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Feedback.tsx`
+  - (no custom interface props)
+
+### ApprovalGate
+- Import: `import { ApprovalGate } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/ApprovalGate.tsx`
+  - `agent: AgentIdentity`
+  - `title: string`
+  - `summary: string`
+  - `target: string`
+  - `riskLevel?: 'standard' | 'elevated'`
+  - `diff?: DiffLine[]`
+  - `holdWindowMinutes?: number`
+  - `onApprove?: () => void`
+  - `onDecline?: () => void`
+  - `className?: string`
+
+### AppShell
+- Import: `import { AppShell } from '@salesforce/next-design-system/layout';`
+- Source: `src/layout/LayoutPrimitives.tsx`
+  - `sidebar: ReactNode`
+  - `topBar?: ReactNode`
+  - `children: ReactNode`
+  - `className?: string`
+
+### ArtifactCard
+- Import: `import { ArtifactCard } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/AgenticPatterns.tsx`
+  - `title: string`
+  - `kind: 'soql' | 'patch' | 'brief' | 'digest'`
+  - `version?: string`
+  - `verified?: boolean`
+  - `summary: string`
+  - `preview: string`
+  - `onOpen?: () => void`
+  - `onApply?: () => void`
+  - `className?: string`
+
+### AskCard
+- Import: `import { AskCard } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/ChangeReview.tsx`
+  - `question: string`
+  - `context?: string`
+  - `options: string[]`
+  - `onAnswer: (choice: string) => void`
+
+### AskDock
+- Import: `import { AskDock } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/AskDock.tsx`
+  - `agents: AgentIdentity[]`
+  - `selectedAgentId?: string`
+  - `onSelectAgent?: (id: string) => void`
+  - `quickPrompts?: string[]`
+  - `placeholder?: string`
+  - `onSubmit?: (prompt: string, agentId: string) => void`
+  - `className?: string`
+
+### AuthCard
+- Import: `import { AuthCard } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/SystemPages.tsx`
+  - `title: string`
+  - `description?: string`
+  - `status?: string`
+  - `statusTone?: 'info' | 'success' | 'error'`
+  - `footer?: ReactNode`
+  - `children: ReactNode`
+  - `className?: string`
+
+### AutoHeightFrame
+- Import: `import { AutoHeightFrame } from '@salesforce/next-design-system/layout';`
+- Source: `src/layout/LayoutPrimitives.tsx`
+  - `title: string`
+  - `onHeightChange?: (height: number) => void`
+  - `children: ReactNode`
+  - `className?: string`
+
+### Badge
+- Import: `import { Badge } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Badge.tsx`
+  - `tone?: BadgeTone`
+  - `icon?: ReactNode`
+  - `dot?: boolean`
+  - `size?: 'sm' | 'md'`
+  - `children: ReactNode`
+  - `className?: string`
+
+### Banner
+- Import: `import { Banner } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Overlay.tsx`
+  - `tone?: 'neutral' | 'info' | 'warning' | 'danger'`
+  - `title: string`
+  - `body?: ReactNode`
+  - `actions?: ReactNode`
+  - `compact?: boolean`
+  - `className?: string`
+
+### BarChart
+- Import: `import { BarChart } from '@salesforce/next-design-system/charts';`
+- Source: `src/charts/Charts.tsx`
+  - `data: BarDatum[]`
+  - `orientation?: 'horizontal' | 'vertical'`
+  - `ariaLabel?: string`
+
+### Board
+- Import: `import { Board } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/WorkPatterns.tsx`
+  - (no custom interface props)
+
+### Box
+- Import: `import { Box } from '@salesforce/next-design-system/layout';`
+- Source: `src/layout/LayoutPrimitives.tsx`
+  - `measure?: 'prose' | 'form' | 'narrow' | 'wide'`
+  - `surface?: 'none' | 'card' | 'soft' | 'well'`
+  - `pad?: 'sm' | 'md' | 'lg'`
+  - `children: ReactNode`
+
+### Breadcrumb
+- Import: `import { Breadcrumb } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Breadcrumb.tsx`
+  - `items: BreadcrumbItem[]`
+  - `className?: string`
+
+### Button
+- Import: `import { Button } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Button.tsx`
+  - `variant?: ButtonVariant`
+  - `size?: ButtonSize`
+  - `icon?: ReactNode`
+  - `iconRight?: ReactNode`
+  - `loading?: boolean`
+  - `pressed?: boolean`
+  - `reason?: string`
+
+### Callout
+- Import: `import { Callout } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/ContentParts.tsx`
+  - `tone?: 'info' | 'tip' | 'warning' | 'danger'`
+  - `title: string`
+  - `children: ReactNode`
+  - `className?: string`
+
+### Card
+- Import: `import { Card } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Card.tsx`
+  - `variant?: 'default' | 'raised' | 'glass' | 'interactive'`
+  - `agentColor?: AgentColor`
+  - `padding?: 'none' | 'sm' | 'md' | 'lg'`
+
+### ChangeReview
+- Import: `import { ChangeReview } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/ChangeReview.tsx`
+  - `title: string`
+  - `recordLabel: string`
+  - `changes: FieldChangeItem[]`
+  - `onDecline: () => void`
+  - `onApprove: () => void`
+
+### ChartFrame
+- Import: `import { ChartFrame } from '@salesforce/next-design-system/charts';`
+- Source: `src/charts/Charts.tsx`
+  - `title: string`
+  - `subtitle?: string`
+  - `state?: DataState`
+  - `provenance?: DataProvenance`
+  - `errorSource?: string`
+  - `unavailableReason?: string`
+  - `onRetry?: () => void`
+  - `children: ReactNode`
+  - `className?: string`
+
+### Checkbox
+- Import: `import { Checkbox } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Controls.tsx`
+  - `checked: boolean`
+  - `onChange: (checked: boolean) => void`
+  - `label?: string`
+  - `description?: string`
+  - `disabled?: boolean`
+  - `indeterminate?: boolean`
+  - `className?: string`
+
+### CheckList
+- Import: `import { CheckList } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/WorkPatterns.tsx`
+  - (no custom interface props)
+
+### Chip
+- Import: `import { Chip } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/FeedbackParts.tsx`
+  - `label: string`
+  - `leading?: ReactNode`
+  - `trailing?: ReactNode`
+  - `active?: boolean`
+  - `onClick?: () => void`
+  - `onRemove?: () => void`
+  - `className?: string`
+
+### ChipPair
+- Import: `import { ChipPair } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/FeedbackParts.tsx`
+  - `first: ReactNode`
+  - `second: ReactNode`
+  - `className?: string`
+
+### ChoiceGroup
+- Import: `import { ChoiceGroup } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Extras.tsx`
+  - `label: string`
+  - `options: ChoiceOption[]`
+  - `value: string | string[]`
+  - `onChange: (next: string | string[]) => void`
+  - `multiple?: boolean`
+  - `columns?: 1 | 2 | 3`
+  - `className?: string`
+
+### CitationChip
+- Import: `import { CitationChip } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/AgenticPatterns.tsx`
+  - `index: number`
+  - `label?: string`
+  - `active?: boolean`
+  - `onClick?: () => void`
+
+### CodeBlock
+- Import: `import { CodeBlock } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/ContentParts.tsx`
+  - `code: string`
+  - `language?: string`
+  - `filename?: string`
+  - `showLineNumbers?: boolean`
+  - `className?: string`
+
+### Combobox
+- Import: `import { Combobox } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Combobox.tsx`
+  - `label: string`
+  - `options: ComboboxOption[]`
+  - `value: string | string[]`
+  - `onChange: (value: string | string[]) => void`
+  - `multiple?: boolean`
+  - `placeholder?: string`
+  - `searchPlaceholder?: string`
+  - `name?: string`
+  - `loading?: boolean`
+  - `error?: string`
+  - `onRetry?: () => void`
+  - `emptyText?: string`
+  - `disabled?: boolean`
+  - `onBlur?: () => void`
+  - `className?: string`
+
+### CommandLine
+- Import: `import { CommandLine } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/ContentParts.tsx`
+  - `command: string`
+  - `prompt?: string`
+  - `className?: string`
+
+### CommandPalette
+- Import: `import { CommandPalette } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/AdvancedOverlays.tsx`
+  - `open: boolean`
+  - `onClose: () => void`
+  - `items: CommandItem[]`
+  - `placeholder?: string`
+  - `loading?: boolean`
+  - `error?: string`
+  - `onRetry?: () => void`
+
+### ConfirmDialog
+- Import: `import { ConfirmDialog } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/AdvancedOverlays.tsx`
+  - `open: boolean`
+  - `onClose: () => void`
+  - `title: string`
+  - `description: string`
+  - `confirmLabel: string`
+  - `cancelLabel?: string`
+  - `requirePhrase?: string`
+  - `danger?: boolean`
+  - `onConfirm: () => void | Promise<void>`
+
+### ContextBudgetMeter
+- Import: `import { ContextBudgetMeter } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/AgenticPatterns.tsx`
+  - `title?: string`
+  - `maxTokens: number`
+  - `segments: ContextBudgetSegment[]`
+  - `warnRatio?: number`
+  - `onCompact?: () => void`
+  - `className?: string`
+
+### CoordinatingGroup
+- Import: `import { CoordinatingGroup } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/ChatStates.tsx`
+  - `label: string`
+  - `agents: Array<{ id: string`
+
+### CopyButton
+- Import: `import { CopyButton } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Button.tsx`
+  - `value: string`
+  - `label?: string`
+  - `copiedLabel?: string`
+  - `onCopied?: (value: string) => void`
+
+### CopyField
+- Import: `import { CopyField } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Input.tsx`
+  - `value: string`
+  - `label?: string`
+  - `mono?: boolean`
+  - `className?: string`
+
+### Count
+- Import: `import { Count } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Badge.tsx`
+  - `value: number`
+  - `max?: number`
+  - `tone?: BadgeTone`
+  - `className?: string`
+
+### D3AreaChart
+- Import: `import { D3AreaChart } from '@salesforce/next-design-system/charts';`
+- Source: `src/charts/D3Charts.tsx`
+  - `series: D3Series[]`
+  - `height?: number`
+  - `stacked?: boolean`
+  - `valueFormatter?: (v: number) => string`
+  - `ariaLabel?: string`
+  - `className?: string`
+
+### D3BarChart
+- Import: `import { D3BarChart } from '@salesforce/next-design-system/charts';`
+- Source: `src/charts/D3Charts.tsx`
+  - `data: D3BarDatum[]`
+  - `keys: Array<{ id: string`
+  - `layout?: 'grouped' | 'stacked' | 'horizontal'`
+  - `height?: number`
+  - `valueFormatter?: (v: number) => string`
+  - `ariaLabel?: string`
+  - `className?: string`
+
+### D3DonutChart
+- Import: `import { D3DonutChart } from '@salesforce/next-design-system/charts';`
+- Source: `src/charts/D3Charts.tsx`
+  - `slices: D3DonutSlice[]`
+  - `size?: number`
+  - `innerRadiusRatio?: number`
+  - `centerLabel?: string`
+  - `valueFormatter?: (v: number) => string`
+  - `ariaLabel?: string`
+  - `className?: string`
+
+### D3ForceGraph
+- Import: `import { D3ForceGraph } from '@salesforce/next-design-system/charts';`
+- Source: `src/charts/D3Charts.tsx`
+  - `nodes: D3GraphNode[]`
+  - `links: D3GraphLink[]`
+  - `height?: number`
+  - `ariaLabel?: string`
+  - `className?: string`
+
+### D3FunnelChart
+- Import: `import { D3FunnelChart } from '@salesforce/next-design-system/charts';`
+- Source: `src/charts/D3Charts.tsx`
+  - `stages: D3FunnelStage[]`
+  - `height?: number`
+  - `valueFormatter?: (v: number) => string`
+  - `ariaLabel?: string`
+  - `className?: string`
+
+### D3GaugeChart
+- Import: `import { D3GaugeChart } from '@salesforce/next-design-system/charts';`
+- Source: `src/charts/D3Charts.tsx`
+  - `value: number`
+  - `min?: number`
+  - `max?: number`
+  - `warnAt?: number`
+  - `dangerAt?: number`
+  - `label: string`
+  - `unit?: string`
+  - `size?: number`
+  - `className?: string`
+
+### D3Heatmap
+- Import: `import { D3Heatmap } from '@salesforce/next-design-system/charts';`
+- Source: `src/charts/D3Charts.tsx`
+  - `cells: D3HeatmapCell[]`
+  - `rows: string[]`
+  - `cols: string[]`
+  - `height?: number`
+  - `showValues?: boolean`
+  - `valueFormatter?: (v: number) => string`
+  - `ariaLabel?: string`
+  - `className?: string`
+
+### D3Histogram
+- Import: `import { D3Histogram } from '@salesforce/next-design-system/charts';`
+- Source: `src/charts/D3Charts.tsx`
+  - `values: number[]`
+  - `bins?: number`
+  - `unit?: string`
+  - `height?: number`
+  - `ariaLabel?: string`
+  - `className?: string`
+
+### D3LineChart
+- Import: `import { D3LineChart } from '@salesforce/next-design-system/charts';`
+- Source: `src/charts/D3Charts.tsx`
+  - `series: D3Series[]`
+  - `height?: number`
+  - `curve?: 'monotone' | 'linear' | 'step'`
+  - `showPoints?: boolean`
+  - `showGrid?: boolean`
+  - `targetValue?: number`
+  - `targetLabel?: string`
+  - `valueFormatter?: (v: number) => string`
+  - `ariaLabel?: string`
+  - `className?: string`
+
+### D3RadarChart
+- Import: `import { D3RadarChart } from '@salesforce/next-design-system/charts';`
+- Source: `src/charts/D3Charts.tsx`
+  - `axes: string[]`
+  - `series: D3RadarSeries[]`
+  - `maxValue?: number`
+  - `size?: number`
+  - `ariaLabel?: string`
+  - `className?: string`
+
+### D3Sankey
+- Import: `import { D3Sankey } from '@salesforce/next-design-system/charts';`
+- Source: `src/charts/D3Charts.tsx`
+  - `nodes: D3SankeyNodeInput[]`
+  - `links: D3SankeyLinkInput[]`
+  - `height?: number`
+  - `valueFormatter?: (v: number) => string`
+  - `ariaLabel?: string`
+  - `className?: string`
+
+### D3ScatterPlot
+- Import: `import { D3ScatterPlot } from '@salesforce/next-design-system/charts';`
+- Source: `src/charts/D3Charts.tsx`
+  - `points: D3ScatterPoint[]`
+  - `xLabel?: string`
+  - `yLabel?: string`
+  - `height?: number`
+  - `showQuadrants?: boolean`
+  - `xFormatter?: (v: number) => string`
+  - `yFormatter?: (v: number) => string`
+  - `ariaLabel?: string`
+  - `className?: string`
+
+### D3Sparkline
+- Import: `import { D3Sparkline } from '@salesforce/next-design-system/charts';`
+- Source: `src/charts/D3Charts.tsx`
+  - `values: number[]`
+  - `variant?: 'line' | 'area' | 'bar'`
+  - `width?: number`
+  - `height?: number`
+  - `seriesIndex?: number`
+  - `ariaLabel?: string`
+  - `className?: string`
+
+### D3Treemap
+- Import: `import { D3Treemap } from '@salesforce/next-design-system/charts';`
+- Source: `src/charts/D3Charts.tsx`
+  - `items: D3TreemapItem[]`
+  - `height?: number`
+  - `valueFormatter?: (v: number) => string`
+  - `ariaLabel?: string`
+  - `className?: string`
+
+### DatePicker
+- Import: `import { DatePicker } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/DatePicker.tsx`
+  - `label: string`
+  - `value?: string`
+  - `onChange: (isoDate: string) => void`
+  - `name?: string`
+  - `placeholder?: string`
+  - `error?: string`
+  - `disabled?: boolean`
+  - `onBlur?: () => void`
+  - `className?: string`
+
+### DelegationGraph
+- Import: `import { DelegationGraph } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/AgenticPatterns.tsx`
+  - `title?: string`
+  - `runId?: string`
+  - `nodes: DelegationNode[]`
+  - `onSelectNode?: (node: DelegationNode) => void`
+  - `className?: string`
+
+### DelegationScopeCard
+- Import: `import { DelegationScopeCard } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/AgenticPatterns.tsx`
+  - `agentName: string`
+  - `actingAsUser: string`
+  - `orgName: string`
+  - `ttlLabel: string`
+  - `auditId: string`
+  - `scopes: ScopePermission[]`
+  - `revoked?: boolean`
+  - `onRevoke?: () => void`
+  - `className?: string`
+
+### DesignSystemProvider
+- Import: `import { DesignSystemProvider } from '@salesforce/next-design-system/tokens';`
+- Source: `src/tokens/ThemeProvider.tsx`
+  - `initialSkin?: SkinId`
+  - `initialMode?: ColorMode`
+  - `initialPalette?: AccentPalette`
+  - `initialElevation?: ElevationLevel`
+  - `initialDensity?: DensityMode`
+  - `initialReducedMotion?: boolean`
+  - `scoped?: boolean`
+  - `children: ReactNode`
+
+### DetailPanel
+- Import: `import { DetailPanel } from '@salesforce/next-design-system/layout';`
+- Source: `src/layout/LayoutPrimitives.tsx`
+  - `title: string`
+  - `eyebrow?: string`
+  - `onClose?: () => void`
+  - `actions?: ReactNode`
+  - `children: ReactNode`
+  - `className?: string`
+
+### Dialog
+- Import: `import { Dialog } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Overlay.tsx`
+  - `open: boolean`
+  - `onOpenChange: (open: boolean) => void`
+  - `title: string`
+  - `description?: string`
+  - `footer?: ReactNode`
+  - `width?: 'sm' | 'md' | 'lg'`
+  - `children: ReactNode`
+
+### Donut
+- Import: `import { Donut } from '@salesforce/next-design-system/charts';`
+- Source: `src/charts/Charts.tsx`
+  - `slices: DonutSlice[]`
+  - `centerValue?: string`
+  - `centerLabel?: string`
+  - `ariaLabel?: string`
+
+### DraftCard
+- Import: `import { DraftCard } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/ChangeReview.tsx`
+  - `channel: string`
+  - `recipient: string`
+  - `subject: string`
+  - `initialBody: string`
+  - `onDiscard: () => void`
+  - `onSend: (body: string) => void`
+
+### Drawer
+- Import: `import { Drawer } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/AdvancedOverlays.tsx`
+  - `open: boolean`
+  - `onClose: () => void`
+  - `title: string`
+  - `eyebrow?: string`
+  - `flush?: boolean`
+  - `footer?: ReactNode`
+  - `children: ReactNode`
+
+### DueDate
+- Import: `import { DueDate } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/DatePicker.tsx`
+  - `date: string`
+  - `status?: 'normal' | 'soon' | 'overdue' | 'done'`
+  - `className?: string`
+
+### EmptyState
+- Import: `import { EmptyState } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/DataParts.tsx`
+  - `heading: string`
+  - `body?: string`
+  - `icon?: ReactNode`
+  - `action?: ReactNode`
+  - `compact?: boolean`
+  - `className?: string`
+
+### ErrorPage
+- Import: `import { ErrorPage } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/SystemPages.tsx`
+  - `title: string`
+  - `reason: string`
+  - `code?: string`
+  - `headingLevel?: 1 | 2 | 3`
+  - `primaryAction?: { label: string`
+  - `secondaryAction?: { label: string`
+  - `className?: string`
+
+### ErrorSummary
+- Import: `import { ErrorSummary } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Form.tsx`
+  - `title?: string`
+  - `errors: FormErrorItem[]`
+  - `autoFocus?: boolean`
+  - `className?: string`
+
+### EvalScorecard
+- Import: `import { EvalScorecard } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/AgenticPatterns.tsx`
+  - `title?: string`
+  - `suiteLabel?: string`
+  - `overallScore: number`
+  - `metrics: EvalMetricItem[]`
+  - `className?: string`
+
+### ExchangeInspector
+- Import: `import { ExchangeInspector } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/DevToolsPatterns.tsx`
+  - `method: string`
+  - `endpoint: string`
+  - `statusCode: number`
+  - `durationMs: number`
+  - `requestPayload: unknown`
+  - `responsePayload: unknown`
+  - `headers?: Record<string, string>`
+
+### Field
+- Import: `import { Field } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Input.tsx`
+  - `id?: string`
+  - `label?: string`
+  - `hint?: string`
+  - `error?: string`
+  - `required?: boolean`
+  - `children: ReactNode`
+  - `className?: string`
+
+### FirstRun
+- Import: `import { FirstRun } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/SystemPages.tsx`
+  - `title: string`
+  - `description: string`
+  - `step: number`
+  - `totalSteps: number`
+  - `primaryLabel: string`
+  - `onPrimary: () => void`
+  - `onSkip?: () => void`
+  - `children?: ReactNode`
+
+### FlushKpiStrip
+- Import: `import { FlushKpiStrip } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/WidgetShell.tsx`
+  - `items: KpiCell[]`
+  - `className?: string`
+
+### FollowUps
+- Import: `import { FollowUps } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/ChatStates.tsx`
+  - (no custom interface props)
+
+### Form
+- Import: `import { Form } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Form.tsx`
+  - `errors?: FormErrorItem[]`
+  - `errorSummaryTitle?: string`
+  - `children: ReactNode`
+
+### FormBar
+- Import: `import { FormBar } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Form.tsx`
+  - `status?: string`
+  - `leading?: ReactNode`
+  - `actions: ReactNode`
+  - `className?: string`
+
+### FormSection
+- Import: `import { FormSection } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Form.tsx`
+  - `title: string`
+  - `description?: string`
+  - `layout?: 'stacked' | 'settings'`
+  - `children: ReactNode`
+  - `className?: string`
+
+### Grid
+- Import: `import { Grid } from '@salesforce/next-design-system/layout';`
+- Source: `src/layout/LayoutPrimitives.tsx`
+  - `cols?: 1 | 2 | 3 | 4 | 'auto' | 'main-aside' | 'key'`
+  - `gap?: SpaceToken`
+  - `children: ReactNode`
+
+### GroundedAnswer
+- Import: `import { GroundedAnswer } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/AgenticPatterns.tsx`
+  - `agentName?: string`
+  - `groundedRatio?: string`
+  - `segments: GroundedSegment[]`
+  - `sources: CitationSource[]`
+  - `className?: string`
+
+### GroupHeader
+- Import: `import { GroupHeader } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/DataParts.tsx`
+  - `label: string`
+  - `count?: number`
+  - `expanded?: boolean`
+  - `onToggle?: () => void`
+  - `actions?: ReactNode`
+  - `className?: string`
+
+### GuardrailPolicyCard
+- Import: `import { GuardrailPolicyCard } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/AgenticPatterns.tsx`
+  - `title?: string`
+  - `policyVersion?: string`
+  - `checks: GuardrailCheckItem[]`
+  - `maskedSample?: string`
+  - `originalSample?: string`
+  - `className?: string`
+
+### Handoff
+- Import: `import { Handoff } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/ChatStates.tsx`
+  - `fromAgent: string`
+  - `toAgent: string`
+  - `reason: string`
+
+### HeartbeatStrip
+- Import: `import { HeartbeatStrip } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/AgentPresence.tsx`
+  - `beats: HeartbeatBeat[]`
+  - `summary?: string`
+
+### HoverCard
+- Import: `import { HoverCard } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/AdvancedOverlays.tsx`
+  - `trigger: ReactNode`
+  - `title: string`
+  - `subtitle?: string`
+  - `meta?: string`
+  - `children?: ReactNode`
+
+### HumanEscalationCard
+- Import: `import { HumanEscalationCard } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/AgenticPatterns.tsx`
+  - `agentName: string`
+  - `reason: string`
+  - `detail: string`
+  - `confidencePct: number`
+  - `slaRemaining: string`
+  - `attemptedSteps?: string[]`
+  - `onDismiss?: () => void`
+  - `onGuide?: (guidance: string) => void`
+  - `onTakeOver?: () => void`
+  - `footerExtra?: ReactNode`
+  - `className?: string`
+
+### IconButton
+- Import: `import { IconButton } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Button.tsx`
+  - `label: string`
+  - `icon: ReactNode`
+  - `compact?: boolean`
+
+### InlineConfirm
+- Import: `import { InlineConfirm } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Breadcrumb.tsx`
+  - `question: string`
+  - `sentence?: string`
+  - `safeLabel?: string`
+  - `actionLabel: string`
+  - `onSafe: () => void`
+  - `onAction: () => void`
+  - `risk?: boolean`
+  - `className?: string`
+
+### Input
+- Import: `import { Input } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Input.tsx`
+  - `label?: string`
+  - `hint?: string`
+  - `error?: string`
+  - `leading?: ReactNode`
+  - `trailing?: ReactNode`
+  - `mono?: boolean`
+
+### JsonView
+- Import: `import { JsonView } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/ContentParts.tsx`
+  - `data: unknown`
+  - `title?: string`
+  - `defaultExpanded?: boolean`
+  - `className?: string`
+
+### Kbd
+- Import: `import { Kbd } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Extras.tsx`
+  - `keys: string[]`
+  - `className?: string`
+
+### KeyCap
+- Import: `import { KeyCap } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Badge.tsx`
+  - (no custom interface props)
+
+### KeyValueList
+- Import: `import { KeyValueList } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/DataParts.tsx`
+  - `items: KeyValueItem[]`
+  - `density?: 'default' | 'compact'`
+  - `columns?: 1 | 2`
+  - `className?: string`
+
+### KindLabel
+- Import: `import { KindLabel } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/ContentParts.tsx`
+  - `kind: string`
+  - `id?: string`
+
+### LineChart
+- Import: `import { LineChart } from '@salesforce/next-design-system/charts';`
+- Source: `src/charts/Charts.tsx`
+  - `labels: string[]`
+  - `series: LineSeries[]`
+  - `ariaLabel?: string`
+
+### ListRow
+- Import: `import { ListRow } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/DataParts.tsx`
+  - `title: ReactNode`
+  - `meta?: ReactNode`
+  - `leading?: ReactNode`
+  - `trailing?: ReactNode`
+  - `onClick?: () => void`
+  - `selected?: boolean`
+  - `accentColor?: AgentColor`
+  - `className?: string`
+
+### LivenessRing
+- Import: `import { LivenessRing } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/AgentPresence.tsx`
+  - `status: StatusKind`
+  - `lastHeartbeat: string`
+  - `label?: string`
+
+### Loading
+- Import: `import { Loading } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Feedback.tsx`
+  - `elapsedMs?: number`
+  - `progress?: number`
+  - `layout?: 'known' | 'unknown'`
+  - `label?: string`
+
+### Meter
+- Import: `import { Meter } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Feedback.tsx`
+  - `label: string`
+  - `value: number`
+  - `max?: number`
+  - `warnAt?: number`
+  - `dangerAt?: number`
+  - `valueLabel?: string`
+  - `className?: string`
+
+### Milestone
+- Import: `import { Milestone } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/WorkPatterns.tsx`
+  - `title: string`
+  - `targetDate: string`
+  - `completed: number`
+  - `total: number`
+
+### NumberInput
+- Import: `import { NumberInput } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Extras.tsx`
+  - `value: number`
+  - `onChange: (value: number) => void`
+  - `min?: number`
+  - `max?: number`
+  - `step?: number`
+  - `unit?: string`
+  - `label?: string`
+
+### OperatorLockedBadge
+- Import: `import { OperatorLockedBadge } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Badge.tsx`
+  - (no custom interface props)
+
+### OrbStack
+- Import: `import { OrbStack } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/AgentPresence.tsx`
+  - `agents: Array<{ id: string`
+  - `max?: number`
+
+### Page
+- Import: `import { Page } from '@salesforce/next-design-system/layout';`
+- Source: `src/layout/LayoutPrimitives.tsx`
+  - `measure?: 'wide' | 'form' | 'prose'`
+  - `embedded?: boolean`
+  - `children: ReactNode`
+
+### PageHead
+- Import: `import { PageHead } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/PageHead.tsx`
+  - `eyebrow?: string`
+  - `title: string`
+  - `sentence?: string`
+  - `actions?: ReactNode`
+  - `breadcrumb?: ReactNode`
+  - `className?: string`
+
+### Pagination
+- Import: `import { Pagination } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/Table.tsx`
+  - `page: number`
+  - `totalPages: number`
+  - `totalItems?: number`
+  - `onPageChange: (page: number) => void`
+  - `className?: string`
+
+### PaneLayout
+- Import: `import { PaneLayout } from '@salesforce/next-design-system/layout';`
+- Source: `src/layout/LayoutPrimitives.tsx`
+  - `nav: ReactNode`
+  - `main: ReactNode`
+  - `detail?: ReactNode`
+  - `className?: string`
+
+### Popover
+- Import: `import { Popover } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/AdvancedOverlays.tsx`
+  - `trigger: ReactNode`
+  - `open?: boolean`
+  - `onOpenChange?: (open: boolean) => void`
+  - `align?: 'start' | 'end'`
+  - `ariaLabel?: string`
+  - `children: ReactNode`
+
+### PopoverConfirm
+- Import: `import { PopoverConfirm } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/AdvancedOverlays.tsx`
+  - `triggerLabel: string`
+  - `title: string`
+  - `description?: string`
+  - `confirmLabel: string`
+  - `cancelLabel?: string`
+  - `danger?: boolean`
+  - `onConfirm: () => void`
+
+### PreviewFrame
+- Import: `import { PreviewFrame } from '@salesforce/next-design-system/layout';`
+- Source: `src/layout/LayoutPrimitives.tsx`
+  - `title?: string`
+  - `defaultWidth?: 'full' | '760' | '390'`
+  - `children: ReactNode`
+
+### PriorityGlyph
+- Import: `import { PriorityGlyph } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/ContentParts.tsx`
+  - `priority: 'urgent' | 'high' | 'medium' | 'low' | 'none'`
+  - `showLabel?: boolean`
+
+### Progress
+- Import: `import { Progress } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Feedback.tsx`
+  - `value: number`
+  - `max?: number`
+  - `label?: string`
+  - `showValue?: boolean`
+  - `className?: string`
+
+### Provenance
+- Import: `import { Provenance } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/DataHonesty.tsx`
+  - `provenance: DataProvenance`
+  - `className?: string`
+
+### QueryState
+- Import: `import { QueryState } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/SystemPages.tsx`
+  - `state: DataState`
+  - `source?: string`
+  - `emptyTitle?: string`
+  - `emptyDescription?: string`
+  - `onRetry?: () => void`
+  - `children: ReactNode`
+
+### RadioCardGroup
+- Import: `import { RadioCardGroup } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Extras.tsx`
+  - `label: string`
+  - `options: ChoiceOption[]`
+  - `value: string`
+  - `onChange: (value: string) => void`
+  - `columns?: 1 | 2 | 3`
+  - `className?: string`
+
+### RadioGroup
+- Import: `import { RadioGroup } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Controls.tsx`
+  - `options: RadioOption[]`
+  - `value: string`
+  - `onChange: (value: string) => void`
+  - `variant?: 'list' | 'cards'`
+  - `columns?: 1 | 2 | 3`
+  - `label?: string`
+  - `name?: string`
+  - `className?: string`
+
+### ReadinessChecklist
+- Import: `import { ReadinessChecklist } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/ReadinessChecklist.tsx`
+  - `modes: ModeOption[]`
+  - `selectedModeId: string`
+  - `onSelectMode: (id: string) => void`
+  - `className?: string`
+
+### ReasoningTrace
+- Import: `import { ReasoningTrace } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/AgenticPatterns.tsx`
+  - `title?: string`
+  - `model?: string`
+  - `durationLabel?: string`
+  - `thinkingTokens?: number`
+  - `streaming?: boolean`
+  - `defaultOpen?: boolean`
+  - `steps: ReasoningStep[]`
+  - `className?: string`
+
+### Receipt
+- Import: `import { Receipt } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/FeedbackParts.tsx`
+  - `sentence: string`
+  - `sub?: string`
+  - `agentColor?: AgentColor`
+  - `progress?: number`
+  - `actionLabel?: string`
+  - `onAction?: () => void`
+  - `kind?: 'active' | 'applied' | 'undone'`
+  - `className?: string`
+
+### RichTooltip
+- Import: `import { RichTooltip } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/AdvancedOverlays.tsx`
+  - `trigger: ReactNode`
+  - `title: string`
+  - `description: string`
+  - `shortcut?: string[]`
+
+### RunTimeline
+- Import: `import { RunTimeline } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/WorkPatterns.tsx`
+  - (no custom interface props)
+
+### SaveBar
+- Import: `import { SaveBar } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Form.tsx`
+  - `dirty: boolean`
+  - `saving?: boolean`
+  - `message?: string`
+  - `onDiscard: () => void`
+  - `onSave: () => void`
+  - `saveLabel?: string`
+  - `discardLabel?: string`
+  - `className?: string`
+
+### SavedViews
+- Import: `import { SavedViews } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/Table.tsx`
+  - `views: SavedViewItem[]`
+  - `activeId: string`
+  - `onSelect: (id: string) => void`
+  - `className?: string`
+
+### SchemaForm
+- Import: `import { SchemaForm } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/DevToolsPatterns.tsx`
+  - `schema: SimpleJsonSchema`
+  - `submitLabel?: string`
+  - `onSubmit: (values: Record<string, unknown>) => void`
+
+### SchemeIsland
+- Import: `import { SchemeIsland } from '@salesforce/next-design-system/tokens';`
+- Source: `src/tokens/ThemeProvider.tsx`
+  - `mode: ColorMode`
+  - `skin?: SkinId`
+  - `palette?: AccentPalette`
+  - `padding?: 'sm' | 'md' | 'lg'`
+  - `children: ReactNode`
+
+### SearchField
+- Import: `import { SearchField } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/DataParts.tsx`
+  - `value: string`
+  - `onChange: (v: string) => void`
+  - `placeholder?: string`
+  - `label?: string`
+  - `onClear?: () => void`
+  - `className?: string`
+
+### SegmentedControl
+- Import: `import { SegmentedControl } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Controls.tsx`
+  - `options: SegmentedOption[]`
+  - `value: string`
+  - `onChange: (value: string) => void`
+  - `size?: 'sm' | 'md'`
+  - `label?: string`
+  - `className?: string`
+
+### SegmentedGateBar
+- Import: `import { SegmentedGateBar } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/VerdictStatusPanel.tsx`
+  - `segments: GateSegment[]`
+  - `className?: string`
+
+### Select
+- Import: `import { Select } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Controls.tsx`
+  - `options: SelectOption[]`
+  - `value: string`
+  - `onChange: (value: string) => void`
+  - `label?: string`
+  - `hint?: string`
+  - `error?: string`
+  - `placeholder?: string`
+  - `disabled?: boolean`
+  - `className?: string`
+
+### SettingsLayout
+- Import: `import { SettingsLayout } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/SettingsLayout.tsx`
+  - `navTitle?: string`
+  - `items: NavItemSpec[]`
+  - `activeId: string`
+  - `onSelect: (id: string) => void`
+  - `header?: ReactNode`
+  - `children: ReactNode`
+  - `className?: string`
+
+### SetupSteps
+- Import: `import { SetupSteps } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/SystemPages.tsx`
+  - `steps: SetupStepItem[]`
+  - `className?: string`
+
+### Sheet
+- Import: `import { Sheet } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Overlay.tsx`
+  - `open: boolean`
+  - `onOpenChange: (open: boolean) => void`
+  - `side?: 'right' | 'left'`
+  - `title: string`
+  - `description?: string`
+  - `footer?: ReactNode`
+  - `children: ReactNode`
+
+### ShortcutsSheet
+- Import: `import { ShortcutsSheet } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/AdvancedOverlays.tsx`
+  - `open: boolean`
+  - `onClose: () => void`
+  - `groups: ShortcutGroup[]`
+
+### Sidebar
+- Import: `import { Sidebar } from '@salesforce/next-design-system/layout';`
+- Source: `src/layout/LayoutPrimitives.tsx`
+  - `header?: ReactNode`
+  - `footer?: ReactNode`
+  - `children: ReactNode`
+  - `ariaLabel?: string`
+
+### SideNav
+- Import: `import { SideNav } from '@salesforce/next-design-system/layout';`
+- Source: `src/layout/LayoutPrimitives.tsx`
+  - `items: NavItemSpec[]`
+  - `activeId: string`
+  - `onSelect: (id: string) => void`
+  - `ariaLabel?: string`
+
+### Skeleton
+- Import: `import { Skeleton } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Feedback.tsx`
+  - `width?: string`
+  - `height?: string`
+  - `radius?: 'sm' | 'md' | 'pill'`
+  - `className?: string`
+
+### SkeletonRows
+- Import: `import { SkeletonRows } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/DataParts.tsx`
+  - `count?: number`
+  - `shape?: 'row' | 'card' | 'turn'`
+  - `label?: string`
+  - `className?: string`
+
+### Slider
+- Import: `import { Slider } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Extras.tsx`
+  - `label: string`
+  - `value: number`
+  - `onChange: (value: number) => void`
+  - `min?: number`
+  - `max?: number`
+  - `step?: number`
+  - `unit?: string`
+  - `disabled?: boolean`
+  - `className?: string`
+
+### SourceChip
+- Import: `import { SourceChip } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/FeedbackParts.tsx`
+  - `source: string`
+  - `label: string`
+  - `href?: string`
+  - `className?: string`
+
+### SourceError
+- Import: `import { SourceError } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/DataHonesty.tsx`
+  - `source: string`
+  - `message?: string`
+  - `onRetry?: () => void`
+  - `compact?: boolean`
+  - `className?: string`
+
+### Sparkline
+- Import: `import { Sparkline } from '@salesforce/next-design-system/charts';`
+- Source: `src/charts/Charts.tsx`
+  - `values: number[]`
+  - `width?: number`
+  - `height?: number`
+  - `ariaLabel?: string`
+
+### Spinner
+- Import: `import { Spinner } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Feedback.tsx`
+  - `size?: 'sm' | 'md' | 'lg'`
+  - `label?: string`
+  - `className?: string`
+
+### Split
+- Import: `import { Split } from '@salesforce/next-design-system/layout';`
+- Source: `src/layout/LayoutPrimitives.tsx`
+  - `leftWidth?: string`
+  - `left: ReactNode`
+  - `right: ReactNode`
+
+### Stack
+- Import: `import { Stack } from '@salesforce/next-design-system/layout';`
+- Source: `src/layout/LayoutPrimitives.tsx`
+  - `direction?: 'vertical' | 'horizontal'`
+  - `gap?: SpaceToken`
+  - `align?: 'start' | 'center' | 'end' | 'stretch'`
+  - `justify?: 'start' | 'center' | 'end' | 'between'`
+  - `wrap?: boolean`
+  - `children: ReactNode`
+
+### Stat
+- Import: `import { Stat } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/DataHonesty.tsx`
+  - `label: string`
+  - `value?: string | number`
+  - `delta?: string`
+  - `deltaTone?: 'neutral' | 'positive' | 'negative'`
+  - `state?: DataState`
+  - `unavailableReason?: string`
+  - `errorSource?: string`
+  - `onRetry?: () => void`
+  - `provenance?: DataProvenance`
+  - `className?: string`
+
+### StatusDot
+- Import: `import { StatusDot } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Extras.tsx`
+  - `status: StatusKind`
+  - `label?: string`
+  - `pulse?: boolean`
+  - `className?: string`
+
+### StatusGlyph
+- Import: `import { StatusGlyph } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/StatusParts.tsx`
+  - `status: StatusKind`
+  - `size?: number`
+  - `className?: string`
+
+### StatusWord
+- Import: `import { StatusWord } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/StatusParts.tsx`
+  - `status: StatusKind`
+  - `label?: string`
+  - `size?: 'sm' | 'md'`
+  - `className?: string`
+
+### StepsSummary
+- Import: `import { StepsSummary } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/ChatStates.tsx`
+  - (no custom interface props)
+
+### SuggestionCard
+- Import: `import { SuggestionCard } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/ChangeReview.tsx`
+  - `title: string`
+  - `summary: string`
+  - `impact?: string`
+  - `actionLabel?: string`
+  - `onAccept: () => void`
+  - `onDismiss?: () => void`
+
+### Switch
+- Import: `import { Switch } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Controls.tsx`
+  - `checked: boolean`
+  - `onChange: (checked: boolean) => void`
+  - `label?: string`
+  - `description?: string`
+  - `disabled?: boolean`
+  - `locked?: boolean`
+  - `lockedReason?: string`
+  - `size?: 'sm' | 'md'`
+  - `className?: string`
+
+### Table
+- Import: `import { Table } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/Table.tsx`
+  - `columns: TableColumn<T>[]`
+  - `rows: T[]`
+  - `caption?: string`
+  - `selectable?: boolean`
+  - `selectedIds?: string[]`
+  - `onSelectionChange?: (ids: string[]) => void`
+  - `renderExpanded?: (row: T) => ReactNode`
+  - `pendingIds?: string[]`
+  - `failedIds?: string[]`
+  - `emptyMessage?: string`
+  - `className?: string`
+
+### TableBar
+- Import: `import { TableBar } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/Table.tsx`
+  - `selectedCount: number`
+  - `onClear: () => void`
+  - `actions: ReactNode`
+  - `className?: string`
+
+### TableToolbar
+- Import: `import { TableToolbar } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/Table.tsx`
+  - `query: string`
+  - `onQueryChange: (value: string) => void`
+  - `placeholder?: string`
+  - `filters?: ReactNode`
+  - `actions?: ReactNode`
+  - `className?: string`
+
+### Tabs
+- Import: `import { Tabs } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Tabs.tsx`
+  - `tabs: TabItem[]`
+  - `value: string`
+  - `onChange: (id: string) => void`
+  - `variant?: 'line' | 'pill'`
+  - `className?: string`
+
+### TaskCard
+- Import: `import { TaskCard } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/WorkPatterns.tsx`
+  - (no custom interface props)
+
+### Textarea
+- Import: `import { Textarea } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Input.tsx`
+  - `label?: string`
+  - `hint?: string`
+  - `error?: string`
+  - `mono?: boolean`
+
+### ThemedOverlayPortal
+- Import: `import { ThemedOverlayPortal } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Overlay.tsx`
+  - (no custom interface props)
+
+### ThinkingLine
+- Import: `import { ThinkingLine } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/ChatStates.tsx`
+  - (no custom interface props)
+
+### ToastCard
+- Import: `import { ToastCard } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Feedback.tsx`
+  - (no custom interface props)
+
+### ToastProvider
+- Import: `import { ToastProvider } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Feedback.tsx`
+  - (no custom interface props)
+
+### ToolPlanTimeline
+- Import: `import { ToolPlanTimeline } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/ToolPlanTimeline.tsx`
+  - `title?: string`
+  - `steps: PlanStep[]`
+  - `className?: string`
+
+### ToolRow
+- Import: `import { ToolRow } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/DataParts.tsx`
+  - `label: string`
+  - `status: StatusKind`
+  - `duration?: string`
+  - `summary?: string`
+  - `details?: KeyValueItem[]`
+  - `defaultOpen?: boolean`
+  - `className?: string`
+
+### ToolStep
+- Import: `import { ToolStep } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/ChatStates.tsx`
+  - (no custom interface props)
+
+### Tooltip
+- Import: `import { Tooltip } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/Overlay.tsx`
+  - `content: string`
+  - `kbd?: string[]`
+  - `children: ReactNode`
+
+### TopBar
+- Import: `import { TopBar } from '@salesforce/next-design-system/layout';`
+- Source: `src/layout/LayoutPrimitives.tsx`
+  - `title: ReactNode`
+  - `navLabel?: string`
+  - `leading?: ReactNode`
+  - `actions?: ReactNode`
+  - `className?: string`
+
+### TurnHead
+- Import: `import { TurnHead } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/ChatStates.tsx`
+  - `agentName: string`
+  - `initials: string`
+  - `color: AgentColor`
+  - `timestamp: string`
+  - `status?: StatusKind`
+
+### TurnStatusPill
+- Import: `import { TurnStatusPill } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/ChatStates.tsx`
+  - `status: StatusKind`
+  - `label?: string`
+
+### Unavailable
+- Import: `import { Unavailable } from '@salesforce/next-design-system/parts';`
+- Source: `src/parts/DataHonesty.tsx`
+  - `reason: string`
+  - `label?: string`
+  - `className?: string`
+
+### VerdictStatusPanel
+- Import: `import { VerdictStatusPanel } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/VerdictStatusPanel.tsx`
+  - `verdict: 'ready' | 'watch' | 'blocked'`
+  - `headline: string`
+  - `summary: string`
+  - `segments: GateSegment[]`
+  - `updatedAt?: string`
+  - `actions?: ReactNode`
+  - `className?: string`
+
+### Waterfall
+- Import: `import { Waterfall } from '@salesforce/next-design-system/charts';`
+- Source: `src/charts/Charts.tsx`
+  - `spans: WaterfallSpan[]`
+  - `totalMs?: number`
+  - `ariaLabel?: string`
+
+### WidgetShell
+- Import: `import { WidgetShell } from '@salesforce/next-design-system/patterns';`
+- Source: `src/patterns/WidgetShell.tsx`
+  - `title: string`
+  - `subtitle?: string`
+  - `source?: string`
+  - `kpis?: KpiCell[]`
+  - `actions?: ReactNode`
+  - `children: ReactNode`
+  - `className?: string`
+
+### WordReveal
+- Import: `import { WordReveal } from '@salesforce/next-design-system/primitives';`
+- Source: `src/primitives/WordReveal.tsx`
+  - `text: string`
+  - `as?: 'p' | 'span' | 'h2' | 'h3'`
+  - `staggerMs?: number`
+  - `className?: string`

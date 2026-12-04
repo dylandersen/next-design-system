@@ -1,0 +1,5611 @@
+{
+  "version": "0.2.0",
+  "components": [
+    {
+      "name": "ActivityFeed",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/ContentParts.tsx",
+      "props": [
+        {
+          "name": "items",
+          "optional": false,
+          "type": "ActivityFeedItem[]"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "AgentMemoryPanel",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/AgenticPatterns.tsx",
+      "props": [
+        {
+          "name": "title",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "entries",
+          "optional": false,
+          "type": "AgentMemoryEntry[]"
+        },
+        {
+          "name": "onTogglePin",
+          "optional": true,
+          "type": "(id: string) => void"
+        },
+        {
+          "name": "onForget",
+          "optional": true,
+          "type": "(id: string) => void"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "AgentOrb",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/AgentPresence.tsx",
+      "props": [
+        {
+          "name": "initials",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "color",
+          "optional": false,
+          "type": "AgentColor"
+        },
+        {
+          "name": "size",
+          "optional": true,
+          "type": "'sm' | 'md' | 'lg'"
+        },
+        {
+          "name": "live",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "label",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "AgentPicture",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/StatusParts.tsx",
+      "props": [
+        {
+          "name": "initials",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "color",
+          "optional": true,
+          "type": "AgentColor"
+        },
+        {
+          "name": "size",
+          "optional": true,
+          "type": "24 | 28 | 34 | 40 | 48"
+        },
+        {
+          "name": "status",
+          "optional": true,
+          "type": "StatusKind"
+        },
+        {
+          "name": "variant",
+          "optional": true,
+          "type": "'swatch' | 'orb'"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "AgentPresenceCard",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/AgentPresenceCard.tsx",
+      "props": [
+        {
+          "name": "agent",
+          "optional": false,
+          "type": "AgentIdentity"
+        },
+        {
+          "name": "activeTask",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "lastRun",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "onOpen",
+          "optional": true,
+          "type": "() => void"
+        },
+        {
+          "name": "selected",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "AnnouncerProvider",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Feedback.tsx",
+      "props": []
+    },
+    {
+      "name": "ApprovalGate",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/ApprovalGate.tsx",
+      "props": [
+        {
+          "name": "agent",
+          "optional": false,
+          "type": "AgentIdentity"
+        },
+        {
+          "name": "title",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "summary",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "target",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "riskLevel",
+          "optional": true,
+          "type": "'standard' | 'elevated'"
+        },
+        {
+          "name": "diff",
+          "optional": true,
+          "type": "DiffLine[]"
+        },
+        {
+          "name": "holdWindowMinutes",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "onApprove",
+          "optional": true,
+          "type": "() => void"
+        },
+        {
+          "name": "onDecline",
+          "optional": true,
+          "type": "() => void"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "AppShell",
+      "layer": "layout",
+      "importPath": "@salesforce/next-design-system/layout",
+      "source": "src/layout/LayoutPrimitives.tsx",
+      "props": [
+        {
+          "name": "sidebar",
+          "optional": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "topBar",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "ArtifactCard",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/AgenticPatterns.tsx",
+      "props": [
+        {
+          "name": "title",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "kind",
+          "optional": false,
+          "type": "'soql' | 'patch' | 'brief' | 'digest'"
+        },
+        {
+          "name": "version",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "verified",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "summary",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "preview",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "onOpen",
+          "optional": true,
+          "type": "() => void"
+        },
+        {
+          "name": "onApply",
+          "optional": true,
+          "type": "() => void"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "AskCard",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/ChangeReview.tsx",
+      "props": [
+        {
+          "name": "question",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "context",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "options",
+          "optional": false,
+          "type": "string[]"
+        },
+        {
+          "name": "onAnswer",
+          "optional": false,
+          "type": "(choice: string) => void"
+        }
+      ]
+    },
+    {
+      "name": "AskDock",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/AskDock.tsx",
+      "props": [
+        {
+          "name": "agents",
+          "optional": false,
+          "type": "AgentIdentity[]"
+        },
+        {
+          "name": "selectedAgentId",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "onSelectAgent",
+          "optional": true,
+          "type": "(id: string) => void"
+        },
+        {
+          "name": "quickPrompts",
+          "optional": true,
+          "type": "string[]"
+        },
+        {
+          "name": "placeholder",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "onSubmit",
+          "optional": true,
+          "type": "(prompt: string, agentId: string) => void"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "AuthCard",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/SystemPages.tsx",
+      "props": [
+        {
+          "name": "title",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "statusTone",
+          "optional": true,
+          "type": "'info' | 'success' | 'error'"
+        },
+        {
+          "name": "footer",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "AutoHeightFrame",
+      "layer": "layout",
+      "importPath": "@salesforce/next-design-system/layout",
+      "source": "src/layout/LayoutPrimitives.tsx",
+      "props": [
+        {
+          "name": "title",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "onHeightChange",
+          "optional": true,
+          "type": "(height: number) => void"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Badge",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Badge.tsx",
+      "props": [
+        {
+          "name": "tone",
+          "optional": true,
+          "type": "BadgeTone"
+        },
+        {
+          "name": "icon",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "dot",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "size",
+          "optional": true,
+          "type": "'sm' | 'md'"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Banner",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Overlay.tsx",
+      "props": [
+        {
+          "name": "tone",
+          "optional": true,
+          "type": "'neutral' | 'info' | 'warning' | 'danger'"
+        },
+        {
+          "name": "title",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "body",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "actions",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "compact",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "BarChart",
+      "layer": "charts",
+      "importPath": "@salesforce/next-design-system/charts",
+      "source": "src/charts/Charts.tsx",
+      "props": [
+        {
+          "name": "data",
+          "optional": false,
+          "type": "BarDatum[]"
+        },
+        {
+          "name": "orientation",
+          "optional": true,
+          "type": "'horizontal' | 'vertical'"
+        },
+        {
+          "name": "ariaLabel",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Board",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/WorkPatterns.tsx",
+      "props": []
+    },
+    {
+      "name": "Box",
+      "layer": "layout",
+      "importPath": "@salesforce/next-design-system/layout",
+      "source": "src/layout/LayoutPrimitives.tsx",
+      "props": [
+        {
+          "name": "measure",
+          "optional": true,
+          "type": "'prose' | 'form' | 'narrow' | 'wide'"
+        },
+        {
+          "name": "surface",
+          "optional": true,
+          "type": "'none' | 'card' | 'soft' | 'well'"
+        },
+        {
+          "name": "pad",
+          "optional": true,
+          "type": "'sm' | 'md' | 'lg'"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "Breadcrumb",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Breadcrumb.tsx",
+      "props": [
+        {
+          "name": "items",
+          "optional": false,
+          "type": "BreadcrumbItem[]"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Button",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Button.tsx",
+      "props": [
+        {
+          "name": "variant",
+          "optional": true,
+          "type": "ButtonVariant"
+        },
+        {
+          "name": "size",
+          "optional": true,
+          "type": "ButtonSize"
+        },
+        {
+          "name": "icon",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "iconRight",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "loading",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "pressed",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "reason",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Callout",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/ContentParts.tsx",
+      "props": [
+        {
+          "name": "tone",
+          "optional": true,
+          "type": "'info' | 'tip' | 'warning' | 'danger'"
+        },
+        {
+          "name": "title",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Card",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Card.tsx",
+      "props": [
+        {
+          "name": "variant",
+          "optional": true,
+          "type": "'default' | 'raised' | 'glass' | 'interactive'"
+        },
+        {
+          "name": "agentColor",
+          "optional": true,
+          "type": "AgentColor"
+        },
+        {
+          "name": "padding",
+          "optional": true,
+          "type": "'none' | 'sm' | 'md' | 'lg'"
+        }
+      ]
+    },
+    {
+      "name": "ChangeReview",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/ChangeReview.tsx",
+      "props": [
+        {
+          "name": "title",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "recordLabel",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "changes",
+          "optional": false,
+          "type": "FieldChangeItem[]"
+        },
+        {
+          "name": "onDecline",
+          "optional": false,
+          "type": "() => void"
+        },
+        {
+          "name": "onApprove",
+          "optional": false,
+          "type": "() => void"
+        }
+      ]
+    },
+    {
+      "name": "ChartFrame",
+      "layer": "charts",
+      "importPath": "@salesforce/next-design-system/charts",
+      "source": "src/charts/Charts.tsx",
+      "props": [
+        {
+          "name": "title",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "subtitle",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "state",
+          "optional": true,
+          "type": "DataState"
+        },
+        {
+          "name": "provenance",
+          "optional": true,
+          "type": "DataProvenance"
+        },
+        {
+          "name": "errorSource",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "unavailableReason",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "onRetry",
+          "optional": true,
+          "type": "() => void"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Checkbox",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Controls.tsx",
+      "props": [
+        {
+          "name": "checked",
+          "optional": false,
+          "type": "boolean"
+        },
+        {
+          "name": "onChange",
+          "optional": false,
+          "type": "(checked: boolean) => void"
+        },
+        {
+          "name": "label",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "disabled",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "indeterminate",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "CheckList",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/WorkPatterns.tsx",
+      "props": []
+    },
+    {
+      "name": "Chip",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/FeedbackParts.tsx",
+      "props": [
+        {
+          "name": "label",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "leading",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "trailing",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "active",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "onClick",
+          "optional": true,
+          "type": "() => void"
+        },
+        {
+          "name": "onRemove",
+          "optional": true,
+          "type": "() => void"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "ChipPair",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/FeedbackParts.tsx",
+      "props": [
+        {
+          "name": "first",
+          "optional": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "second",
+          "optional": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "ChoiceGroup",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Extras.tsx",
+      "props": [
+        {
+          "name": "label",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "options",
+          "optional": false,
+          "type": "ChoiceOption[]"
+        },
+        {
+          "name": "value",
+          "optional": false,
+          "type": "string | string[]"
+        },
+        {
+          "name": "onChange",
+          "optional": false,
+          "type": "(next: string | string[]) => void"
+        },
+        {
+          "name": "multiple",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "columns",
+          "optional": true,
+          "type": "1 | 2 | 3"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "CitationChip",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/AgenticPatterns.tsx",
+      "props": [
+        {
+          "name": "index",
+          "optional": false,
+          "type": "number"
+        },
+        {
+          "name": "label",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "active",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "onClick",
+          "optional": true,
+          "type": "() => void"
+        }
+      ]
+    },
+    {
+      "name": "CodeBlock",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/ContentParts.tsx",
+      "props": [
+        {
+          "name": "code",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "filename",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "showLineNumbers",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Combobox",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Combobox.tsx",
+      "props": [
+        {
+          "name": "label",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "options",
+          "optional": false,
+          "type": "ComboboxOption[]"
+        },
+        {
+          "name": "value",
+          "optional": false,
+          "type": "string | string[]"
+        },
+        {
+          "name": "onChange",
+          "optional": false,
+          "type": "(value: string | string[]) => void"
+        },
+        {
+          "name": "multiple",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "placeholder",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "searchPlaceholder",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "loading",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "error",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "onRetry",
+          "optional": true,
+          "type": "() => void"
+        },
+        {
+          "name": "emptyText",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "disabled",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "onBlur",
+          "optional": true,
+          "type": "() => void"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "CommandLine",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/ContentParts.tsx",
+      "props": [
+        {
+          "name": "command",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "prompt",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "CommandPalette",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/AdvancedOverlays.tsx",
+      "props": [
+        {
+          "name": "open",
+          "optional": false,
+          "type": "boolean"
+        },
+        {
+          "name": "onClose",
+          "optional": false,
+          "type": "() => void"
+        },
+        {
+          "name": "items",
+          "optional": false,
+          "type": "CommandItem[]"
+        },
+        {
+          "name": "placeholder",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "loading",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "error",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "onRetry",
+          "optional": true,
+          "type": "() => void"
+        }
+      ]
+    },
+    {
+      "name": "ConfirmDialog",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/AdvancedOverlays.tsx",
+      "props": [
+        {
+          "name": "open",
+          "optional": false,
+          "type": "boolean"
+        },
+        {
+          "name": "onClose",
+          "optional": false,
+          "type": "() => void"
+        },
+        {
+          "name": "title",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "confirmLabel",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "cancelLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "requirePhrase",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "danger",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "onConfirm",
+          "optional": false,
+          "type": "() => void | Promise<void>"
+        }
+      ]
+    },
+    {
+      "name": "ContextBudgetMeter",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/AgenticPatterns.tsx",
+      "props": [
+        {
+          "name": "title",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "maxTokens",
+          "optional": false,
+          "type": "number"
+        },
+        {
+          "name": "segments",
+          "optional": false,
+          "type": "ContextBudgetSegment[]"
+        },
+        {
+          "name": "warnRatio",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "onCompact",
+          "optional": true,
+          "type": "() => void"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "CoordinatingGroup",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/ChatStates.tsx",
+      "props": [
+        {
+          "name": "label",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "agents",
+          "optional": false,
+          "type": "Array<{ id: string"
+        }
+      ]
+    },
+    {
+      "name": "CopyButton",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Button.tsx",
+      "props": [
+        {
+          "name": "value",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "copiedLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "onCopied",
+          "optional": true,
+          "type": "(value: string) => void"
+        }
+      ]
+    },
+    {
+      "name": "CopyField",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Input.tsx",
+      "props": [
+        {
+          "name": "value",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "mono",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Count",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Badge.tsx",
+      "props": [
+        {
+          "name": "value",
+          "optional": false,
+          "type": "number"
+        },
+        {
+          "name": "max",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "tone",
+          "optional": true,
+          "type": "BadgeTone"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "D3AreaChart",
+      "layer": "charts",
+      "importPath": "@salesforce/next-design-system/charts",
+      "source": "src/charts/D3Charts.tsx",
+      "props": [
+        {
+          "name": "series",
+          "optional": false,
+          "type": "D3Series[]"
+        },
+        {
+          "name": "height",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "stacked",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "valueFormatter",
+          "optional": true,
+          "type": "(v: number) => string"
+        },
+        {
+          "name": "ariaLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "D3BarChart",
+      "layer": "charts",
+      "importPath": "@salesforce/next-design-system/charts",
+      "source": "src/charts/D3Charts.tsx",
+      "props": [
+        {
+          "name": "data",
+          "optional": false,
+          "type": "D3BarDatum[]"
+        },
+        {
+          "name": "keys",
+          "optional": false,
+          "type": "Array<{ id: string"
+        },
+        {
+          "name": "layout",
+          "optional": true,
+          "type": "'grouped' | 'stacked' | 'horizontal'"
+        },
+        {
+          "name": "height",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "valueFormatter",
+          "optional": true,
+          "type": "(v: number) => string"
+        },
+        {
+          "name": "ariaLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "D3DonutChart",
+      "layer": "charts",
+      "importPath": "@salesforce/next-design-system/charts",
+      "source": "src/charts/D3Charts.tsx",
+      "props": [
+        {
+          "name": "slices",
+          "optional": false,
+          "type": "D3DonutSlice[]"
+        },
+        {
+          "name": "size",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "innerRadiusRatio",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "centerLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "valueFormatter",
+          "optional": true,
+          "type": "(v: number) => string"
+        },
+        {
+          "name": "ariaLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "D3ForceGraph",
+      "layer": "charts",
+      "importPath": "@salesforce/next-design-system/charts",
+      "source": "src/charts/D3Charts.tsx",
+      "props": [
+        {
+          "name": "nodes",
+          "optional": false,
+          "type": "D3GraphNode[]"
+        },
+        {
+          "name": "links",
+          "optional": false,
+          "type": "D3GraphLink[]"
+        },
+        {
+          "name": "height",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "ariaLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "D3FunnelChart",
+      "layer": "charts",
+      "importPath": "@salesforce/next-design-system/charts",
+      "source": "src/charts/D3Charts.tsx",
+      "props": [
+        {
+          "name": "stages",
+          "optional": false,
+          "type": "D3FunnelStage[]"
+        },
+        {
+          "name": "height",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "valueFormatter",
+          "optional": true,
+          "type": "(v: number) => string"
+        },
+        {
+          "name": "ariaLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "D3GaugeChart",
+      "layer": "charts",
+      "importPath": "@salesforce/next-design-system/charts",
+      "source": "src/charts/D3Charts.tsx",
+      "props": [
+        {
+          "name": "value",
+          "optional": false,
+          "type": "number"
+        },
+        {
+          "name": "min",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "max",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "warnAt",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "dangerAt",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "label",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "unit",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "size",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "D3Heatmap",
+      "layer": "charts",
+      "importPath": "@salesforce/next-design-system/charts",
+      "source": "src/charts/D3Charts.tsx",
+      "props": [
+        {
+          "name": "cells",
+          "optional": false,
+          "type": "D3HeatmapCell[]"
+        },
+        {
+          "name": "rows",
+          "optional": false,
+          "type": "string[]"
+        },
+        {
+          "name": "cols",
+          "optional": false,
+          "type": "string[]"
+        },
+        {
+          "name": "height",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "showValues",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "valueFormatter",
+          "optional": true,
+          "type": "(v: number) => string"
+        },
+        {
+          "name": "ariaLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "D3Histogram",
+      "layer": "charts",
+      "importPath": "@salesforce/next-design-system/charts",
+      "source": "src/charts/D3Charts.tsx",
+      "props": [
+        {
+          "name": "values",
+          "optional": false,
+          "type": "number[]"
+        },
+        {
+          "name": "bins",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "unit",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "height",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "ariaLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "D3LineChart",
+      "layer": "charts",
+      "importPath": "@salesforce/next-design-system/charts",
+      "source": "src/charts/D3Charts.tsx",
+      "props": [
+        {
+          "name": "series",
+          "optional": false,
+          "type": "D3Series[]"
+        },
+        {
+          "name": "height",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "curve",
+          "optional": true,
+          "type": "'monotone' | 'linear' | 'step'"
+        },
+        {
+          "name": "showPoints",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "showGrid",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "targetValue",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "targetLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "valueFormatter",
+          "optional": true,
+          "type": "(v: number) => string"
+        },
+        {
+          "name": "ariaLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "D3RadarChart",
+      "layer": "charts",
+      "importPath": "@salesforce/next-design-system/charts",
+      "source": "src/charts/D3Charts.tsx",
+      "props": [
+        {
+          "name": "axes",
+          "optional": false,
+          "type": "string[]"
+        },
+        {
+          "name": "series",
+          "optional": false,
+          "type": "D3RadarSeries[]"
+        },
+        {
+          "name": "maxValue",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "size",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "ariaLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "D3Sankey",
+      "layer": "charts",
+      "importPath": "@salesforce/next-design-system/charts",
+      "source": "src/charts/D3Charts.tsx",
+      "props": [
+        {
+          "name": "nodes",
+          "optional": false,
+          "type": "D3SankeyNodeInput[]"
+        },
+        {
+          "name": "links",
+          "optional": false,
+          "type": "D3SankeyLinkInput[]"
+        },
+        {
+          "name": "height",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "valueFormatter",
+          "optional": true,
+          "type": "(v: number) => string"
+        },
+        {
+          "name": "ariaLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "D3ScatterPlot",
+      "layer": "charts",
+      "importPath": "@salesforce/next-design-system/charts",
+      "source": "src/charts/D3Charts.tsx",
+      "props": [
+        {
+          "name": "points",
+          "optional": false,
+          "type": "D3ScatterPoint[]"
+        },
+        {
+          "name": "xLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "yLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "height",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "showQuadrants",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "xFormatter",
+          "optional": true,
+          "type": "(v: number) => string"
+        },
+        {
+          "name": "yFormatter",
+          "optional": true,
+          "type": "(v: number) => string"
+        },
+        {
+          "name": "ariaLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "D3Sparkline",
+      "layer": "charts",
+      "importPath": "@salesforce/next-design-system/charts",
+      "source": "src/charts/D3Charts.tsx",
+      "props": [
+        {
+          "name": "values",
+          "optional": false,
+          "type": "number[]"
+        },
+        {
+          "name": "variant",
+          "optional": true,
+          "type": "'line' | 'area' | 'bar'"
+        },
+        {
+          "name": "width",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "height",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "seriesIndex",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "ariaLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "D3Treemap",
+      "layer": "charts",
+      "importPath": "@salesforce/next-design-system/charts",
+      "source": "src/charts/D3Charts.tsx",
+      "props": [
+        {
+          "name": "items",
+          "optional": false,
+          "type": "D3TreemapItem[]"
+        },
+        {
+          "name": "height",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "valueFormatter",
+          "optional": true,
+          "type": "(v: number) => string"
+        },
+        {
+          "name": "ariaLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "DatePicker",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/DatePicker.tsx",
+      "props": [
+        {
+          "name": "label",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "onChange",
+          "optional": false,
+          "type": "(isoDate: string) => void"
+        },
+        {
+          "name": "name",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "placeholder",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "error",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "disabled",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "onBlur",
+          "optional": true,
+          "type": "() => void"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "DelegationGraph",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/AgenticPatterns.tsx",
+      "props": [
+        {
+          "name": "title",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "runId",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "nodes",
+          "optional": false,
+          "type": "DelegationNode[]"
+        },
+        {
+          "name": "onSelectNode",
+          "optional": true,
+          "type": "(node: DelegationNode) => void"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "DelegationScopeCard",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/AgenticPatterns.tsx",
+      "props": [
+        {
+          "name": "agentName",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "actingAsUser",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "orgName",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "ttlLabel",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "auditId",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "scopes",
+          "optional": false,
+          "type": "ScopePermission[]"
+        },
+        {
+          "name": "revoked",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "onRevoke",
+          "optional": true,
+          "type": "() => void"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "DesignSystemProvider",
+      "layer": "tokens",
+      "importPath": "@salesforce/next-design-system/tokens",
+      "source": "src/tokens/ThemeProvider.tsx",
+      "props": [
+        {
+          "name": "initialSkin",
+          "optional": true,
+          "type": "SkinId"
+        },
+        {
+          "name": "initialMode",
+          "optional": true,
+          "type": "ColorMode"
+        },
+        {
+          "name": "initialPalette",
+          "optional": true,
+          "type": "AccentPalette"
+        },
+        {
+          "name": "initialElevation",
+          "optional": true,
+          "type": "ElevationLevel"
+        },
+        {
+          "name": "initialDensity",
+          "optional": true,
+          "type": "DensityMode"
+        },
+        {
+          "name": "initialReducedMotion",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "scoped",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "DetailPanel",
+      "layer": "layout",
+      "importPath": "@salesforce/next-design-system/layout",
+      "source": "src/layout/LayoutPrimitives.tsx",
+      "props": [
+        {
+          "name": "title",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "eyebrow",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "onClose",
+          "optional": true,
+          "type": "() => void"
+        },
+        {
+          "name": "actions",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Dialog",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Overlay.tsx",
+      "props": [
+        {
+          "name": "open",
+          "optional": false,
+          "type": "boolean"
+        },
+        {
+          "name": "onOpenChange",
+          "optional": false,
+          "type": "(open: boolean) => void"
+        },
+        {
+          "name": "title",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "footer",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "width",
+          "optional": true,
+          "type": "'sm' | 'md' | 'lg'"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "Donut",
+      "layer": "charts",
+      "importPath": "@salesforce/next-design-system/charts",
+      "source": "src/charts/Charts.tsx",
+      "props": [
+        {
+          "name": "slices",
+          "optional": false,
+          "type": "DonutSlice[]"
+        },
+        {
+          "name": "centerValue",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "centerLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "ariaLabel",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "DraftCard",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/ChangeReview.tsx",
+      "props": [
+        {
+          "name": "channel",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "recipient",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "subject",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "initialBody",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "onDiscard",
+          "optional": false,
+          "type": "() => void"
+        },
+        {
+          "name": "onSend",
+          "optional": false,
+          "type": "(body: string) => void"
+        }
+      ]
+    },
+    {
+      "name": "Drawer",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/AdvancedOverlays.tsx",
+      "props": [
+        {
+          "name": "open",
+          "optional": false,
+          "type": "boolean"
+        },
+        {
+          "name": "onClose",
+          "optional": false,
+          "type": "() => void"
+        },
+        {
+          "name": "title",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "eyebrow",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "flush",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "footer",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "DueDate",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/DatePicker.tsx",
+      "props": [
+        {
+          "name": "date",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "optional": true,
+          "type": "'normal' | 'soon' | 'overdue' | 'done'"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "EmptyState",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/DataParts.tsx",
+      "props": [
+        {
+          "name": "heading",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "body",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "icon",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "action",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "compact",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "ErrorPage",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/SystemPages.tsx",
+      "props": [
+        {
+          "name": "title",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "reason",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "code",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "headingLevel",
+          "optional": true,
+          "type": "1 | 2 | 3"
+        },
+        {
+          "name": "primaryAction",
+          "optional": true,
+          "type": "{ label: string"
+        },
+        {
+          "name": "secondaryAction",
+          "optional": true,
+          "type": "{ label: string"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "ErrorSummary",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Form.tsx",
+      "props": [
+        {
+          "name": "title",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "errors",
+          "optional": false,
+          "type": "FormErrorItem[]"
+        },
+        {
+          "name": "autoFocus",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "EvalScorecard",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/AgenticPatterns.tsx",
+      "props": [
+        {
+          "name": "title",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "suiteLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "overallScore",
+          "optional": false,
+          "type": "number"
+        },
+        {
+          "name": "metrics",
+          "optional": false,
+          "type": "EvalMetricItem[]"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "ExchangeInspector",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/DevToolsPatterns.tsx",
+      "props": [
+        {
+          "name": "method",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "endpoint",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "statusCode",
+          "optional": false,
+          "type": "number"
+        },
+        {
+          "name": "durationMs",
+          "optional": false,
+          "type": "number"
+        },
+        {
+          "name": "requestPayload",
+          "optional": false,
+          "type": "unknown"
+        },
+        {
+          "name": "responsePayload",
+          "optional": false,
+          "type": "unknown"
+        },
+        {
+          "name": "headers",
+          "optional": true,
+          "type": "Record<string, string>"
+        }
+      ]
+    },
+    {
+      "name": "Field",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Input.tsx",
+      "props": [
+        {
+          "name": "id",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "hint",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "error",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "required",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "FirstRun",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/SystemPages.tsx",
+      "props": [
+        {
+          "name": "title",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "step",
+          "optional": false,
+          "type": "number"
+        },
+        {
+          "name": "totalSteps",
+          "optional": false,
+          "type": "number"
+        },
+        {
+          "name": "primaryLabel",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "onPrimary",
+          "optional": false,
+          "type": "() => void"
+        },
+        {
+          "name": "onSkip",
+          "optional": true,
+          "type": "() => void"
+        },
+        {
+          "name": "children",
+          "optional": true,
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "FlushKpiStrip",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/WidgetShell.tsx",
+      "props": [
+        {
+          "name": "items",
+          "optional": false,
+          "type": "KpiCell[]"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "FollowUps",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/ChatStates.tsx",
+      "props": []
+    },
+    {
+      "name": "Form",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Form.tsx",
+      "props": [
+        {
+          "name": "errors",
+          "optional": true,
+          "type": "FormErrorItem[]"
+        },
+        {
+          "name": "errorSummaryTitle",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "FormBar",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Form.tsx",
+      "props": [
+        {
+          "name": "status",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "leading",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "actions",
+          "optional": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "FormSection",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Form.tsx",
+      "props": [
+        {
+          "name": "title",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "layout",
+          "optional": true,
+          "type": "'stacked' | 'settings'"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Grid",
+      "layer": "layout",
+      "importPath": "@salesforce/next-design-system/layout",
+      "source": "src/layout/LayoutPrimitives.tsx",
+      "props": [
+        {
+          "name": "cols",
+          "optional": true,
+          "type": "1 | 2 | 3 | 4 | 'auto' | 'main-aside' | 'key'"
+        },
+        {
+          "name": "gap",
+          "optional": true,
+          "type": "SpaceToken"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "GroundedAnswer",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/AgenticPatterns.tsx",
+      "props": [
+        {
+          "name": "agentName",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "groundedRatio",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "segments",
+          "optional": false,
+          "type": "GroundedSegment[]"
+        },
+        {
+          "name": "sources",
+          "optional": false,
+          "type": "CitationSource[]"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "GroupHeader",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/DataParts.tsx",
+      "props": [
+        {
+          "name": "label",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "count",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "expanded",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "onToggle",
+          "optional": true,
+          "type": "() => void"
+        },
+        {
+          "name": "actions",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "GuardrailPolicyCard",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/AgenticPatterns.tsx",
+      "props": [
+        {
+          "name": "title",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "policyVersion",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "checks",
+          "optional": false,
+          "type": "GuardrailCheckItem[]"
+        },
+        {
+          "name": "maskedSample",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "originalSample",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Handoff",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/ChatStates.tsx",
+      "props": [
+        {
+          "name": "fromAgent",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "toAgent",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "reason",
+          "optional": false,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "HeartbeatStrip",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/AgentPresence.tsx",
+      "props": [
+        {
+          "name": "beats",
+          "optional": false,
+          "type": "HeartbeatBeat[]"
+        },
+        {
+          "name": "summary",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "HoverCard",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/AdvancedOverlays.tsx",
+      "props": [
+        {
+          "name": "trigger",
+          "optional": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "title",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "subtitle",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "meta",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "optional": true,
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "HumanEscalationCard",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/AgenticPatterns.tsx",
+      "props": [
+        {
+          "name": "agentName",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "reason",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "detail",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "confidencePct",
+          "optional": false,
+          "type": "number"
+        },
+        {
+          "name": "slaRemaining",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "attemptedSteps",
+          "optional": true,
+          "type": "string[]"
+        },
+        {
+          "name": "onDismiss",
+          "optional": true,
+          "type": "() => void"
+        },
+        {
+          "name": "onGuide",
+          "optional": true,
+          "type": "(guidance: string) => void"
+        },
+        {
+          "name": "onTakeOver",
+          "optional": true,
+          "type": "() => void"
+        },
+        {
+          "name": "footerExtra",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "IconButton",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Button.tsx",
+      "props": [
+        {
+          "name": "label",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "icon",
+          "optional": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "compact",
+          "optional": true,
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "InlineConfirm",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Breadcrumb.tsx",
+      "props": [
+        {
+          "name": "question",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "sentence",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "safeLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "actionLabel",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "onSafe",
+          "optional": false,
+          "type": "() => void"
+        },
+        {
+          "name": "onAction",
+          "optional": false,
+          "type": "() => void"
+        },
+        {
+          "name": "risk",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Input",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Input.tsx",
+      "props": [
+        {
+          "name": "label",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "hint",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "error",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "leading",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "trailing",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "mono",
+          "optional": true,
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "JsonView",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/ContentParts.tsx",
+      "props": [
+        {
+          "name": "data",
+          "optional": false,
+          "type": "unknown"
+        },
+        {
+          "name": "title",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "defaultExpanded",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Kbd",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Extras.tsx",
+      "props": [
+        {
+          "name": "keys",
+          "optional": false,
+          "type": "string[]"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "KeyCap",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Badge.tsx",
+      "props": []
+    },
+    {
+      "name": "KeyValueList",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/DataParts.tsx",
+      "props": [
+        {
+          "name": "items",
+          "optional": false,
+          "type": "KeyValueItem[]"
+        },
+        {
+          "name": "density",
+          "optional": true,
+          "type": "'default' | 'compact'"
+        },
+        {
+          "name": "columns",
+          "optional": true,
+          "type": "1 | 2"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "KindLabel",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/ContentParts.tsx",
+      "props": [
+        {
+          "name": "kind",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "LineChart",
+      "layer": "charts",
+      "importPath": "@salesforce/next-design-system/charts",
+      "source": "src/charts/Charts.tsx",
+      "props": [
+        {
+          "name": "labels",
+          "optional": false,
+          "type": "string[]"
+        },
+        {
+          "name": "series",
+          "optional": false,
+          "type": "LineSeries[]"
+        },
+        {
+          "name": "ariaLabel",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "ListRow",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/DataParts.tsx",
+      "props": [
+        {
+          "name": "title",
+          "optional": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "meta",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "leading",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "trailing",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "onClick",
+          "optional": true,
+          "type": "() => void"
+        },
+        {
+          "name": "selected",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "accentColor",
+          "optional": true,
+          "type": "AgentColor"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "LivenessRing",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/AgentPresence.tsx",
+      "props": [
+        {
+          "name": "status",
+          "optional": false,
+          "type": "StatusKind"
+        },
+        {
+          "name": "lastHeartbeat",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Loading",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Feedback.tsx",
+      "props": [
+        {
+          "name": "elapsedMs",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "progress",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "layout",
+          "optional": true,
+          "type": "'known' | 'unknown'"
+        },
+        {
+          "name": "label",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Meter",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Feedback.tsx",
+      "props": [
+        {
+          "name": "label",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "optional": false,
+          "type": "number"
+        },
+        {
+          "name": "max",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "warnAt",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "dangerAt",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "valueLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Milestone",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/WorkPatterns.tsx",
+      "props": [
+        {
+          "name": "title",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "targetDate",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "completed",
+          "optional": false,
+          "type": "number"
+        },
+        {
+          "name": "total",
+          "optional": false,
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "name": "NumberInput",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Extras.tsx",
+      "props": [
+        {
+          "name": "value",
+          "optional": false,
+          "type": "number"
+        },
+        {
+          "name": "onChange",
+          "optional": false,
+          "type": "(value: number) => void"
+        },
+        {
+          "name": "min",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "max",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "step",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "unit",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "OperatorLockedBadge",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Badge.tsx",
+      "props": []
+    },
+    {
+      "name": "OrbStack",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/AgentPresence.tsx",
+      "props": [
+        {
+          "name": "agents",
+          "optional": false,
+          "type": "Array<{ id: string"
+        },
+        {
+          "name": "max",
+          "optional": true,
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "name": "Page",
+      "layer": "layout",
+      "importPath": "@salesforce/next-design-system/layout",
+      "source": "src/layout/LayoutPrimitives.tsx",
+      "props": [
+        {
+          "name": "measure",
+          "optional": true,
+          "type": "'wide' | 'form' | 'prose'"
+        },
+        {
+          "name": "embedded",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "PageHead",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/PageHead.tsx",
+      "props": [
+        {
+          "name": "eyebrow",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "sentence",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "actions",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "breadcrumb",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Pagination",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/Table.tsx",
+      "props": [
+        {
+          "name": "page",
+          "optional": false,
+          "type": "number"
+        },
+        {
+          "name": "totalPages",
+          "optional": false,
+          "type": "number"
+        },
+        {
+          "name": "totalItems",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "onPageChange",
+          "optional": false,
+          "type": "(page: number) => void"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "PaneLayout",
+      "layer": "layout",
+      "importPath": "@salesforce/next-design-system/layout",
+      "source": "src/layout/LayoutPrimitives.tsx",
+      "props": [
+        {
+          "name": "nav",
+          "optional": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "main",
+          "optional": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "detail",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Popover",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/AdvancedOverlays.tsx",
+      "props": [
+        {
+          "name": "trigger",
+          "optional": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "open",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "onOpenChange",
+          "optional": true,
+          "type": "(open: boolean) => void"
+        },
+        {
+          "name": "align",
+          "optional": true,
+          "type": "'start' | 'end'"
+        },
+        {
+          "name": "ariaLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "PopoverConfirm",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/AdvancedOverlays.tsx",
+      "props": [
+        {
+          "name": "triggerLabel",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "confirmLabel",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "cancelLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "danger",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "onConfirm",
+          "optional": false,
+          "type": "() => void"
+        }
+      ]
+    },
+    {
+      "name": "PreviewFrame",
+      "layer": "layout",
+      "importPath": "@salesforce/next-design-system/layout",
+      "source": "src/layout/LayoutPrimitives.tsx",
+      "props": [
+        {
+          "name": "title",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "defaultWidth",
+          "optional": true,
+          "type": "'full' | '760' | '390'"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "PriorityGlyph",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/ContentParts.tsx",
+      "props": [
+        {
+          "name": "priority",
+          "optional": false,
+          "type": "'urgent' | 'high' | 'medium' | 'low' | 'none'"
+        },
+        {
+          "name": "showLabel",
+          "optional": true,
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "Progress",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Feedback.tsx",
+      "props": [
+        {
+          "name": "value",
+          "optional": false,
+          "type": "number"
+        },
+        {
+          "name": "max",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "label",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "showValue",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Provenance",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/DataHonesty.tsx",
+      "props": [
+        {
+          "name": "provenance",
+          "optional": false,
+          "type": "DataProvenance"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "QueryState",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/SystemPages.tsx",
+      "props": [
+        {
+          "name": "state",
+          "optional": false,
+          "type": "DataState"
+        },
+        {
+          "name": "source",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "emptyTitle",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "emptyDescription",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "onRetry",
+          "optional": true,
+          "type": "() => void"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "RadioCardGroup",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Extras.tsx",
+      "props": [
+        {
+          "name": "label",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "options",
+          "optional": false,
+          "type": "ChoiceOption[]"
+        },
+        {
+          "name": "value",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "onChange",
+          "optional": false,
+          "type": "(value: string) => void"
+        },
+        {
+          "name": "columns",
+          "optional": true,
+          "type": "1 | 2 | 3"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "RadioGroup",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Controls.tsx",
+      "props": [
+        {
+          "name": "options",
+          "optional": false,
+          "type": "RadioOption[]"
+        },
+        {
+          "name": "value",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "onChange",
+          "optional": false,
+          "type": "(value: string) => void"
+        },
+        {
+          "name": "variant",
+          "optional": true,
+          "type": "'list' | 'cards'"
+        },
+        {
+          "name": "columns",
+          "optional": true,
+          "type": "1 | 2 | 3"
+        },
+        {
+          "name": "label",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "ReadinessChecklist",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/ReadinessChecklist.tsx",
+      "props": [
+        {
+          "name": "modes",
+          "optional": false,
+          "type": "ModeOption[]"
+        },
+        {
+          "name": "selectedModeId",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "onSelectMode",
+          "optional": false,
+          "type": "(id: string) => void"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "ReasoningTrace",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/AgenticPatterns.tsx",
+      "props": [
+        {
+          "name": "title",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "model",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "durationLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "thinkingTokens",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "streaming",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "defaultOpen",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "steps",
+          "optional": false,
+          "type": "ReasoningStep[]"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Receipt",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/FeedbackParts.tsx",
+      "props": [
+        {
+          "name": "sentence",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "sub",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "agentColor",
+          "optional": true,
+          "type": "AgentColor"
+        },
+        {
+          "name": "progress",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "actionLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "onAction",
+          "optional": true,
+          "type": "() => void"
+        },
+        {
+          "name": "kind",
+          "optional": true,
+          "type": "'active' | 'applied' | 'undone'"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "RichTooltip",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/AdvancedOverlays.tsx",
+      "props": [
+        {
+          "name": "trigger",
+          "optional": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "title",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "shortcut",
+          "optional": true,
+          "type": "string[]"
+        }
+      ]
+    },
+    {
+      "name": "RunTimeline",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/WorkPatterns.tsx",
+      "props": []
+    },
+    {
+      "name": "SaveBar",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Form.tsx",
+      "props": [
+        {
+          "name": "dirty",
+          "optional": false,
+          "type": "boolean"
+        },
+        {
+          "name": "saving",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "message",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "onDiscard",
+          "optional": false,
+          "type": "() => void"
+        },
+        {
+          "name": "onSave",
+          "optional": false,
+          "type": "() => void"
+        },
+        {
+          "name": "saveLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "discardLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "SavedViews",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/Table.tsx",
+      "props": [
+        {
+          "name": "views",
+          "optional": false,
+          "type": "SavedViewItem[]"
+        },
+        {
+          "name": "activeId",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "onSelect",
+          "optional": false,
+          "type": "(id: string) => void"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "SchemaForm",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/DevToolsPatterns.tsx",
+      "props": [
+        {
+          "name": "schema",
+          "optional": false,
+          "type": "SimpleJsonSchema"
+        },
+        {
+          "name": "submitLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "onSubmit",
+          "optional": false,
+          "type": "(values: Record<string, unknown>) => void"
+        }
+      ]
+    },
+    {
+      "name": "SchemeIsland",
+      "layer": "tokens",
+      "importPath": "@salesforce/next-design-system/tokens",
+      "source": "src/tokens/ThemeProvider.tsx",
+      "props": [
+        {
+          "name": "mode",
+          "optional": false,
+          "type": "ColorMode"
+        },
+        {
+          "name": "skin",
+          "optional": true,
+          "type": "SkinId"
+        },
+        {
+          "name": "palette",
+          "optional": true,
+          "type": "AccentPalette"
+        },
+        {
+          "name": "padding",
+          "optional": true,
+          "type": "'sm' | 'md' | 'lg'"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "SearchField",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/DataParts.tsx",
+      "props": [
+        {
+          "name": "value",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "onChange",
+          "optional": false,
+          "type": "(v: string) => void"
+        },
+        {
+          "name": "placeholder",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "onClear",
+          "optional": true,
+          "type": "() => void"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "SegmentedControl",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Controls.tsx",
+      "props": [
+        {
+          "name": "options",
+          "optional": false,
+          "type": "SegmentedOption[]"
+        },
+        {
+          "name": "value",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "onChange",
+          "optional": false,
+          "type": "(value: string) => void"
+        },
+        {
+          "name": "size",
+          "optional": true,
+          "type": "'sm' | 'md'"
+        },
+        {
+          "name": "label",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "SegmentedGateBar",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/VerdictStatusPanel.tsx",
+      "props": [
+        {
+          "name": "segments",
+          "optional": false,
+          "type": "GateSegment[]"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Select",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Controls.tsx",
+      "props": [
+        {
+          "name": "options",
+          "optional": false,
+          "type": "SelectOption[]"
+        },
+        {
+          "name": "value",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "onChange",
+          "optional": false,
+          "type": "(value: string) => void"
+        },
+        {
+          "name": "label",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "hint",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "error",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "placeholder",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "disabled",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "SettingsLayout",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/SettingsLayout.tsx",
+      "props": [
+        {
+          "name": "navTitle",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "items",
+          "optional": false,
+          "type": "NavItemSpec[]"
+        },
+        {
+          "name": "activeId",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "onSelect",
+          "optional": false,
+          "type": "(id: string) => void"
+        },
+        {
+          "name": "header",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "SetupSteps",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/SystemPages.tsx",
+      "props": [
+        {
+          "name": "steps",
+          "optional": false,
+          "type": "SetupStepItem[]"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Sheet",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Overlay.tsx",
+      "props": [
+        {
+          "name": "open",
+          "optional": false,
+          "type": "boolean"
+        },
+        {
+          "name": "onOpenChange",
+          "optional": false,
+          "type": "(open: boolean) => void"
+        },
+        {
+          "name": "side",
+          "optional": true,
+          "type": "'right' | 'left'"
+        },
+        {
+          "name": "title",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "footer",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "ShortcutsSheet",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/AdvancedOverlays.tsx",
+      "props": [
+        {
+          "name": "open",
+          "optional": false,
+          "type": "boolean"
+        },
+        {
+          "name": "onClose",
+          "optional": false,
+          "type": "() => void"
+        },
+        {
+          "name": "groups",
+          "optional": false,
+          "type": "ShortcutGroup[]"
+        }
+      ]
+    },
+    {
+      "name": "Sidebar",
+      "layer": "layout",
+      "importPath": "@salesforce/next-design-system/layout",
+      "source": "src/layout/LayoutPrimitives.tsx",
+      "props": [
+        {
+          "name": "header",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "footer",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "ariaLabel",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "SideNav",
+      "layer": "layout",
+      "importPath": "@salesforce/next-design-system/layout",
+      "source": "src/layout/LayoutPrimitives.tsx",
+      "props": [
+        {
+          "name": "items",
+          "optional": false,
+          "type": "NavItemSpec[]"
+        },
+        {
+          "name": "activeId",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "onSelect",
+          "optional": false,
+          "type": "(id: string) => void"
+        },
+        {
+          "name": "ariaLabel",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Skeleton",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Feedback.tsx",
+      "props": [
+        {
+          "name": "width",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "height",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "radius",
+          "optional": true,
+          "type": "'sm' | 'md' | 'pill'"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "SkeletonRows",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/DataParts.tsx",
+      "props": [
+        {
+          "name": "count",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "shape",
+          "optional": true,
+          "type": "'row' | 'card' | 'turn'"
+        },
+        {
+          "name": "label",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Slider",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Extras.tsx",
+      "props": [
+        {
+          "name": "label",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "optional": false,
+          "type": "number"
+        },
+        {
+          "name": "onChange",
+          "optional": false,
+          "type": "(value: number) => void"
+        },
+        {
+          "name": "min",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "max",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "step",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "unit",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "disabled",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "SourceChip",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/FeedbackParts.tsx",
+      "props": [
+        {
+          "name": "source",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "href",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "SourceError",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/DataHonesty.tsx",
+      "props": [
+        {
+          "name": "source",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "message",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "onRetry",
+          "optional": true,
+          "type": "() => void"
+        },
+        {
+          "name": "compact",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Sparkline",
+      "layer": "charts",
+      "importPath": "@salesforce/next-design-system/charts",
+      "source": "src/charts/Charts.tsx",
+      "props": [
+        {
+          "name": "values",
+          "optional": false,
+          "type": "number[]"
+        },
+        {
+          "name": "width",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "height",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "ariaLabel",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Spinner",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Feedback.tsx",
+      "props": [
+        {
+          "name": "size",
+          "optional": true,
+          "type": "'sm' | 'md' | 'lg'"
+        },
+        {
+          "name": "label",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Split",
+      "layer": "layout",
+      "importPath": "@salesforce/next-design-system/layout",
+      "source": "src/layout/LayoutPrimitives.tsx",
+      "props": [
+        {
+          "name": "leftWidth",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "left",
+          "optional": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "right",
+          "optional": false,
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "Stack",
+      "layer": "layout",
+      "importPath": "@salesforce/next-design-system/layout",
+      "source": "src/layout/LayoutPrimitives.tsx",
+      "props": [
+        {
+          "name": "direction",
+          "optional": true,
+          "type": "'vertical' | 'horizontal'"
+        },
+        {
+          "name": "gap",
+          "optional": true,
+          "type": "SpaceToken"
+        },
+        {
+          "name": "align",
+          "optional": true,
+          "type": "'start' | 'center' | 'end' | 'stretch'"
+        },
+        {
+          "name": "justify",
+          "optional": true,
+          "type": "'start' | 'center' | 'end' | 'between'"
+        },
+        {
+          "name": "wrap",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "Stat",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/DataHonesty.tsx",
+      "props": [
+        {
+          "name": "label",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "optional": true,
+          "type": "string | number"
+        },
+        {
+          "name": "delta",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "deltaTone",
+          "optional": true,
+          "type": "'neutral' | 'positive' | 'negative'"
+        },
+        {
+          "name": "state",
+          "optional": true,
+          "type": "DataState"
+        },
+        {
+          "name": "unavailableReason",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "errorSource",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "onRetry",
+          "optional": true,
+          "type": "() => void"
+        },
+        {
+          "name": "provenance",
+          "optional": true,
+          "type": "DataProvenance"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "StatusDot",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Extras.tsx",
+      "props": [
+        {
+          "name": "status",
+          "optional": false,
+          "type": "StatusKind"
+        },
+        {
+          "name": "label",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "pulse",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "StatusGlyph",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/StatusParts.tsx",
+      "props": [
+        {
+          "name": "status",
+          "optional": false,
+          "type": "StatusKind"
+        },
+        {
+          "name": "size",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "StatusWord",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/StatusParts.tsx",
+      "props": [
+        {
+          "name": "status",
+          "optional": false,
+          "type": "StatusKind"
+        },
+        {
+          "name": "label",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "size",
+          "optional": true,
+          "type": "'sm' | 'md'"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "StepsSummary",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/ChatStates.tsx",
+      "props": []
+    },
+    {
+      "name": "SuggestionCard",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/ChangeReview.tsx",
+      "props": [
+        {
+          "name": "title",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "summary",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "impact",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "actionLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "onAccept",
+          "optional": false,
+          "type": "() => void"
+        },
+        {
+          "name": "onDismiss",
+          "optional": true,
+          "type": "() => void"
+        }
+      ]
+    },
+    {
+      "name": "Switch",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Controls.tsx",
+      "props": [
+        {
+          "name": "checked",
+          "optional": false,
+          "type": "boolean"
+        },
+        {
+          "name": "onChange",
+          "optional": false,
+          "type": "(checked: boolean) => void"
+        },
+        {
+          "name": "label",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "disabled",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "locked",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "lockedReason",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "size",
+          "optional": true,
+          "type": "'sm' | 'md'"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Table",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/Table.tsx",
+      "props": [
+        {
+          "name": "columns",
+          "optional": false,
+          "type": "TableColumn<T>[]"
+        },
+        {
+          "name": "rows",
+          "optional": false,
+          "type": "T[]"
+        },
+        {
+          "name": "caption",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "selectable",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "selectedIds",
+          "optional": true,
+          "type": "string[]"
+        },
+        {
+          "name": "onSelectionChange",
+          "optional": true,
+          "type": "(ids: string[]) => void"
+        },
+        {
+          "name": "renderExpanded",
+          "optional": true,
+          "type": "(row: T) => ReactNode"
+        },
+        {
+          "name": "pendingIds",
+          "optional": true,
+          "type": "string[]"
+        },
+        {
+          "name": "failedIds",
+          "optional": true,
+          "type": "string[]"
+        },
+        {
+          "name": "emptyMessage",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "TableBar",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/Table.tsx",
+      "props": [
+        {
+          "name": "selectedCount",
+          "optional": false,
+          "type": "number"
+        },
+        {
+          "name": "onClear",
+          "optional": false,
+          "type": "() => void"
+        },
+        {
+          "name": "actions",
+          "optional": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "TableToolbar",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/Table.tsx",
+      "props": [
+        {
+          "name": "query",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "onQueryChange",
+          "optional": false,
+          "type": "(value: string) => void"
+        },
+        {
+          "name": "placeholder",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "filters",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "actions",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Tabs",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Tabs.tsx",
+      "props": [
+        {
+          "name": "tabs",
+          "optional": false,
+          "type": "TabItem[]"
+        },
+        {
+          "name": "value",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "onChange",
+          "optional": false,
+          "type": "(id: string) => void"
+        },
+        {
+          "name": "variant",
+          "optional": true,
+          "type": "'line' | 'pill'"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "TaskCard",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/WorkPatterns.tsx",
+      "props": []
+    },
+    {
+      "name": "Textarea",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Input.tsx",
+      "props": [
+        {
+          "name": "label",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "hint",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "error",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "mono",
+          "optional": true,
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "ThemedOverlayPortal",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Overlay.tsx",
+      "props": []
+    },
+    {
+      "name": "ThinkingLine",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/ChatStates.tsx",
+      "props": []
+    },
+    {
+      "name": "ToastCard",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Feedback.tsx",
+      "props": []
+    },
+    {
+      "name": "ToastProvider",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Feedback.tsx",
+      "props": []
+    },
+    {
+      "name": "ToolPlanTimeline",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/ToolPlanTimeline.tsx",
+      "props": [
+        {
+          "name": "title",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "steps",
+          "optional": false,
+          "type": "PlanStep[]"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "ToolRow",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/DataParts.tsx",
+      "props": [
+        {
+          "name": "label",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "optional": false,
+          "type": "StatusKind"
+        },
+        {
+          "name": "duration",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "summary",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "details",
+          "optional": true,
+          "type": "KeyValueItem[]"
+        },
+        {
+          "name": "defaultOpen",
+          "optional": true,
+          "type": "boolean"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "ToolStep",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/ChatStates.tsx",
+      "props": []
+    },
+    {
+      "name": "Tooltip",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/Overlay.tsx",
+      "props": [
+        {
+          "name": "content",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "kbd",
+          "optional": true,
+          "type": "string[]"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "TopBar",
+      "layer": "layout",
+      "importPath": "@salesforce/next-design-system/layout",
+      "source": "src/layout/LayoutPrimitives.tsx",
+      "props": [
+        {
+          "name": "title",
+          "optional": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "navLabel",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "leading",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "actions",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "TurnHead",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/ChatStates.tsx",
+      "props": [
+        {
+          "name": "agentName",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "initials",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "color",
+          "optional": false,
+          "type": "AgentColor"
+        },
+        {
+          "name": "timestamp",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "optional": true,
+          "type": "StatusKind"
+        }
+      ]
+    },
+    {
+      "name": "TurnStatusPill",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/ChatStates.tsx",
+      "props": [
+        {
+          "name": "status",
+          "optional": false,
+          "type": "StatusKind"
+        },
+        {
+          "name": "label",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Unavailable",
+      "layer": "parts",
+      "importPath": "@salesforce/next-design-system/parts",
+      "source": "src/parts/DataHonesty.tsx",
+      "props": [
+        {
+          "name": "reason",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "VerdictStatusPanel",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/VerdictStatusPanel.tsx",
+      "props": [
+        {
+          "name": "verdict",
+          "optional": false,
+          "type": "'ready' | 'watch' | 'blocked'"
+        },
+        {
+          "name": "headline",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "summary",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "segments",
+          "optional": false,
+          "type": "GateSegment[]"
+        },
+        {
+          "name": "updatedAt",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "actions",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Waterfall",
+      "layer": "charts",
+      "importPath": "@salesforce/next-design-system/charts",
+      "source": "src/charts/Charts.tsx",
+      "props": [
+        {
+          "name": "spans",
+          "optional": false,
+          "type": "WaterfallSpan[]"
+        },
+        {
+          "name": "totalMs",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "ariaLabel",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "WidgetShell",
+      "layer": "patterns",
+      "importPath": "@salesforce/next-design-system/patterns",
+      "source": "src/patterns/WidgetShell.tsx",
+      "props": [
+        {
+          "name": "title",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "subtitle",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "source",
+          "optional": true,
+          "type": "string"
+        },
+        {
+          "name": "kpis",
+          "optional": true,
+          "type": "KpiCell[]"
+        },
+        {
+          "name": "actions",
+          "optional": true,
+          "type": "ReactNode"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "WordReveal",
+      "layer": "primitives",
+      "importPath": "@salesforce/next-design-system/primitives",
+      "source": "src/primitives/WordReveal.tsx",
+      "props": [
+        {
+          "name": "text",
+          "optional": false,
+          "type": "string"
+        },
+        {
+          "name": "as",
+          "optional": true,
+          "type": "'p' | 'span' | 'h2' | 'h3'"
+        },
+        {
+          "name": "staggerMs",
+          "optional": true,
+          "type": "number"
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "notInKit": [
+    {
+      "need": "file upload / dropzone",
+      "guidance": "Compose Progress with a native file input; keep domain upload handlers in the app until graduated."
+    },
+    {
+      "need": "virtualized spreadsheet / editable data grid",
+      "guidance": "Table supports sorting, selection, expansion, and optimistic states, but not virtualization or inline cell editing."
+    },
+    {
+      "need": "date range picker / time picker",
+      "guidance": "DatePicker selects a single YYYY-MM-DD date; pair two DatePickers for a range."
+    },
+    {
+      "need": "rich-text / WYSIWYG editor",
+      "guidance": "Use Textarea for plain input and CodeBlock / JsonView for structured technical views."
+    },
+    {
+      "need": "geographic choropleth map",
+      "guidance": "Use D3Treemap, D3Heatmap (with explicit values), or D3BarChart for regional breakdowns; bring topojson/d3-geo in the host app for cartographic maps."
+    }
+  ]
+}

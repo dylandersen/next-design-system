@@ -1,0 +1,614 @@
+/* ==========================================================================
+   Salesforce Next Design System - Canonical Tokens & Base Foundation
+   Unified production token layer (--sfnxt-*, semantic, Liquid Glass, type,
+   spacing, radii, heights, elevation, motion, z-index, and accessible reset).
+   ========================================================================== */
+
+/* 1. Default primitive palette & surface values (Salesforce Next light default) */
+:root {
+  color-scheme: light;
+
+  /* Core surface & foreground primitives */
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --raise: #f3f5f7;
+  --hover: #e4e8ec;
+  --line: #e1e5e9;
+  --line2: #cdd3d9;
+  --fg: #0e1216;
+  --fg2: #3e4851;
+  --mute: #58616a;
+  --dim: #8a939c;
+
+  /* Accent primitives (Mist default, light) */
+  --blue: #3a5b86;
+  --green: #3d6b55;
+  --amber: #86672f;
+  --violet: #5d5486;
+  --rose: #9a5252;
+  --teal: #2f6e6e;
+
+  /* Glass & surface elevation primitives */
+  --glass: rgba(255, 255, 255, 0.9);
+  --card-bd: #eceff2;
+  --card-sh: none;
+  --shadow-menu: 0 10px 28px -8px rgba(30, 40, 70, 0.18);
+  --shadow-overlay: 0 26px 62px -14px rgba(30, 40, 70, 0.22);
+
+  /* Liquid Glass tokens (light default) */
+  --lg-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(246, 248, 251, 0.48));
+  --lg-edge: rgba(16, 24, 40, 0.07);
+  --lg-rim: rgba(255, 255, 255, 1);
+  --lg-in:
+    inset 0 1px 0.5px rgba(255, 255, 255, 1),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.85),
+    inset 0 -14px 24px -14px rgba(255, 255, 255, 0.7),
+    inset 0 0 0 0.5px rgba(16, 24, 40, 0.05);
+  --lg-sh:
+    0 1px 2px rgba(16, 24, 40, 0.08),
+    0 8px 20px -6px rgba(30, 40, 70, 0.16),
+    0 40px 90px -20px rgba(30, 40, 70, 0.34),
+    0 70px 140px -40px rgba(30, 40, 70, 0.2);
+  --lg-rim-cool: rgba(130, 180, 255, 0.55);
+  --lg-rim-warm: rgba(255, 160, 205, 0.5);
+  --lg-surface-bg: var(--lg-fill);
+  --lg-surface-border: 1px solid var(--lg-edge);
+  --lg-surface-shadow: var(--lg-in), var(--lg-sh);
+
+  /* Blur recipes */
+  --blur-scrim-sm: blur(6px);
+  --blur-menu: blur(24px) saturate(1.3);
+  --blur-overlay: blur(28px) saturate(1.2);
+  --blur-palette: blur(32px) saturate(1.2);
+  --blur-glass: blur(26px) saturate(1.7);
+  --blur-dock: blur(14px) saturate(1.7);
+  --sfnxt-scrim-blur: blur(28px) saturate(1.2);
+
+  /* Typography */
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-features: 'cv01' on, 'ss03' on;
+
+  --sfnxt-sans: var(--font-sans);
+  --sfnxt-mono: var(--font-mono);
+  --sfnxt-serif: var(--font-serif);
+
+  --sfnxt-t-page: 500 34px/1.15 var(--font-sans);
+  --sfnxt-ls-page: -0.028em;
+  --sfnxt-t-focus: 500 30px/1.15 var(--font-sans);
+  --sfnxt-ls-focus: -0.03em;
+  --sfnxt-t-sheet: 500 22px/1.25 var(--font-sans);
+  --sfnxt-ls-sheet: -0.02em;
+  --sfnxt-t-card: 500 15px/1.35 var(--font-sans);
+  --sfnxt-ls-card: -0.01em;
+  --sfnxt-t-lead: 400 15px/1.55 var(--font-sans);
+  --sfnxt-t-body: 400 14.5px/1.6 var(--font-sans);
+  --sfnxt-t-control: 500 13px/1 var(--font-sans);
+  --sfnxt-t-small: 400 13px/1.5 var(--font-sans);
+  --sfnxt-t-meta: 400 12px/1.4 var(--font-sans);
+  --sfnxt-t-count: 600 10.5px/1 var(--font-sans);
+  --sfnxt-t-code: 400 12px/1.5 var(--font-mono);
+
+  /* Spacing (16-step scale) */
+  --sfnxt-s-2: 2px;
+  --sfnxt-s-4: 4px;
+  --sfnxt-s-6: 6px;
+  --sfnxt-s-8: 8px;
+  --sfnxt-s-10: 10px;
+  --sfnxt-s-12: 12px;
+  --sfnxt-s-14: 14px;
+  --sfnxt-s-16: 16px;
+  --sfnxt-s-18: 18px;
+  --sfnxt-s-20: 20px;
+  --sfnxt-s-24: 24px;
+  --sfnxt-s-28: 28px;
+  --sfnxt-s-32: 32px;
+  --sfnxt-s-36: 36px;
+  --sfnxt-s-40: 40px;
+  --sfnxt-s-48: 48px;
+
+  /* Radii */
+  --sfnxt-r-pill: 999px;
+  --sfnxt-r-work: 28px;
+  --sfnxt-r-surface: 24px;
+  --sfnxt-r-composer: 24px;
+  --sfnxt-r-card: 20px;
+  --sfnxt-r-item: 16px;
+  --sfnxt-r-ctl: 12px;
+  --sfnxt-r-row: 10px;
+  --sfnxt-r-key: 6px;
+  --sfnxt-r-tile: 30%;
+
+  /* Heights & layout dimensions */
+  --sfnxt-h-xs: 28px;
+  --sfnxt-h-sm: 32px;
+  --sfnxt-h-md: 36px;
+  --sfnxt-h-lg: 40px;
+  --sfnxt-h-chip: 28px;
+  --sfnxt-h-row: 46px;
+  --sfnxt-h-topbar: 56px;
+  --sfnxt-h-strip: 72px;
+  --sfnxt-target: 40px;
+  --sfnxt-target-phone: 44px;
+
+  --sfnxt-w-sidebar: 224px;
+  --sfnxt-w-rail: 64px;
+  --sfnxt-w-col: 800px;
+  --sfnxt-w-sheet: 460px;
+  --sfnxt-w-sheet-docked: 380px;
+  --sfnxt-w-dialog: 480px;
+  --sfnxt-w-dialog-sm: 400px;
+  --sfnxt-w-palette: 720px;
+  --sfnxt-w-menu: 240px;
+  --sfnxt-w-popover: 304px;
+  --sfnxt-w-flyout: 340px;
+  --sfnxt-w-field: 340px;
+
+  /* Motion */
+  --sfnxt-m-fast: 140ms;
+  --sfnxt-m-fade: 180ms;
+  --sfnxt-m-rise: 200ms;
+  --sfnxt-m-grow: 220ms;
+  --sfnxt-m-progress: 300ms;
+  --sfnxt-m-spring: 420ms;
+  --sfnxt-e-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --sfnxt-e-exit: cubic-bezier(0.23, 1, 0.32, 1);
+  --sfnxt-e-standard: cubic-bezier(0.32, 0.72, 0, 1);
+  --sfnxt-e-spring: cubic-bezier(0.34, 1.2, 0.64, 1);
+  --sfnxt-loop-spin: 0.8s;
+  --sfnxt-loop-sweep: 1.4s;
+  --sfnxt-loop-pulse: 1.2s;
+
+  /* Z-index ladder */
+  --sfnxt-z-scrim: 130;
+  --sfnxt-z-modal: 140;
+  --sfnxt-z-pop: 150;
+  --sfnxt-z-tip: 160;
+  --sfnxt-z-toast: 170;
+
+  /* Focus geometry */
+  --sfnxt-focus-w: 2px;
+  --sfnxt-focus-gap: 2px;
+  --sfnxt-ic-stroke: 1.7;
+
+  /* Spectrum accent stripe (overridden by Prism Spectrum skin) */
+  --sfnxt-spectrum: linear-gradient(90deg, var(--blue), var(--teal), var(--amber));
+  --sfnxt-spectrum-h: 2px;
+}
+
+/* 2. Derived canonical (--sfnxt-*) and semantic tokens.
+   Re-bound on scoped theme containers so nested previews also resolve accurately. */
+:root,
+[data-skin],
+[data-mode],
+[data-theme],
+[data-pal],
+[data-elev],
+[data-scheme-island] {
+  /* Canonical surfaces */
+  --sfnxt-shell: var(--panel);
+  --sfnxt-shell-2: var(--raise);
+  --sfnxt-shell-3: var(--hover);
+  --sfnxt-work: var(--bg);
+  --sfnxt-card: var(--panel);
+  --sfnxt-line: var(--line);
+  --sfnxt-line-2: var(--line2);
+  --sfnxt-soft: var(--raise);
+  --sfnxt-soft-2: var(--hover);
+  --sfnxt-well: color-mix(in oklab, var(--bg) 55%, transparent);
+  --sfnxt-fg: var(--fg);
+  --sfnxt-fg-2: var(--fg2);
+  --sfnxt-fg-3: var(--mute);
+  --sfnxt-sub: var(--sfnxt-fg-3);
+  --sfnxt-sub-2: var(--sfnxt-fg-2);
+  --sfnxt-dim: var(--dim);
+  --sfnxt-on: var(--fg);
+  --sfnxt-on-2: var(--mute);
+  --sfnxt-fg-shell: var(--sfnxt-on);
+  --sfnxt-fg-shell-muted: var(--sfnxt-on-2);
+
+  /* Canonical risk tokens */
+  --sfnxt-risk: var(--rose);
+  --sfnxt-risk-on: var(--bg);
+  --sfnxt-risk-text: var(--rose);
+  --sfnxt-risk-soft: color-mix(in oklab, var(--rose) 16%, transparent);
+  --sfnxt-risk-shell: var(--rose);
+
+  /* Canonical focus tokens */
+  --sfnxt-focus: var(--fg);
+  --sfnxt-focus-shell: #eab308;
+  --sfnxt-halo: color-mix(in oklab, var(--fg) 18%, transparent);
+
+  /* Canonical agent ownership tokens */
+  --sfnxt-cobalt: var(--blue);
+  --sfnxt-cobalt-on: var(--bg);
+  --sfnxt-edge-cobalt: var(--blue);
+
+  --sfnxt-plum: var(--violet);
+  --sfnxt-plum-on: var(--bg);
+  --sfnxt-edge-plum: var(--violet);
+
+  --sfnxt-forest: var(--green);
+  --sfnxt-forest-on: var(--bg);
+  --sfnxt-edge-forest: var(--green);
+
+  --sfnxt-tomato: var(--teal);
+  --sfnxt-tomato-on: var(--bg);
+  --sfnxt-edge-tomato: var(--teal);
+
+  --sfnxt-sun: var(--amber);
+  --sfnxt-sun-on: var(--bg);
+  --sfnxt-edge-sun: var(--amber);
+
+  --sfnxt-sky: color-mix(in oklab, var(--blue) 74%, var(--teal) 26%);
+  --sfnxt-sky-on: var(--bg);
+  --sfnxt-edge-sky: color-mix(in oklab, var(--blue) 74%, var(--teal) 26%);
+
+  --sfnxt-slate: var(--fg);
+  --sfnxt-slate-on: var(--bg);
+  --sfnxt-edge-slate: var(--line2);
+
+  --sfnxt-agent: var(--fg2);
+  --sfnxt-agent-on: var(--bg);
+  --sfnxt-edge: var(--line2);
+
+  /* Canonical elevation & overlay scrim */
+  --sfnxt-e-0: none;
+  --sfnxt-e-1: var(--card-sh, none);
+  --sfnxt-e-2: var(--shadow-menu);
+  --sfnxt-e-3: var(--shadow-overlay);
+  --sfnxt-scrim: rgba(15, 23, 42, 0.46);
+  --sfnxt-glass: var(--glass);
+
+  /* Semantic tokens */
+  --surface-page: var(--bg);
+  --surface-panel: var(--panel);
+  --surface-card: var(--panel);
+  --surface-raised: var(--raise);
+  --surface-muted: var(--raise);
+  --surface-hover: var(--hover);
+  --surface-glass: var(--glass);
+  --surface-well: var(--sfnxt-well);
+
+  --border-subtle: var(--line);
+  --border-strong: var(--line2);
+  --border-card: var(--card-bd);
+
+  --text-primary: var(--fg);
+  --text-secondary: var(--fg2);
+  --text-muted: var(--mute);
+  --text-dim: var(--dim);
+
+  --action-primary-bg: var(--fg);
+  --action-primary-fg: var(--bg);
+  --action-secondary-bg: var(--raise);
+  --action-secondary-hover: var(--hover);
+
+  --status-success: var(--green);
+  --status-warning: var(--amber);
+  --status-danger: var(--rose);
+  --accent-info: var(--blue);
+  --accent-violet: var(--violet);
+  --accent-teal: var(--teal);
+
+  --tint-success: color-mix(in oklab, var(--green) 18%, transparent);
+  --tint-warning: color-mix(in oklab, var(--amber) 20%, transparent);
+  --tint-danger: color-mix(in oklab, var(--rose) 18%, transparent);
+  --tint-info: color-mix(in oklab, var(--blue) 12%, transparent);
+}
+
+/* Agent attribute helpers */
+[data-agent="cobalt"] {
+  --sfnxt-agent: var(--sfnxt-cobalt);
+  --sfnxt-agent-on: var(--sfnxt-cobalt-on);
+  --sfnxt-edge: var(--sfnxt-edge-cobalt);
+}
+[data-agent="plum"] {
+  --sfnxt-agent: var(--sfnxt-plum);
+  --sfnxt-agent-on: var(--sfnxt-plum-on);
+  --sfnxt-edge: var(--sfnxt-edge-plum);
+}
+[data-agent="forest"] {
+  --sfnxt-agent: var(--sfnxt-forest);
+  --sfnxt-agent-on: var(--sfnxt-forest-on);
+  --sfnxt-edge: var(--sfnxt-edge-forest);
+}
+[data-agent="tomato"] {
+  --sfnxt-agent: var(--sfnxt-tomato);
+  --sfnxt-agent-on: var(--sfnxt-tomato-on);
+  --sfnxt-edge: var(--sfnxt-edge-tomato);
+}
+[data-agent="sun"] {
+  --sfnxt-agent: var(--sfnxt-sun);
+  --sfnxt-agent-on: var(--sfnxt-sun-on);
+  --sfnxt-edge: var(--sfnxt-edge-sun);
+}
+[data-agent="sky"] {
+  --sfnxt-agent: var(--sfnxt-sky);
+  --sfnxt-agent-on: var(--sfnxt-sky-on);
+  --sfnxt-edge: var(--sfnxt-edge-sky);
+}
+[data-agent="slate"] {
+  --sfnxt-agent: var(--sfnxt-slate);
+  --sfnxt-agent-on: var(--sfnxt-slate-on);
+  --sfnxt-edge: var(--sfnxt-edge-slate);
+}
+
+/* 3. Clean base reset & accessibility */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    font-feature-settings: var(--font-features);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--surface-page);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-feature-settings: var(--font-features);
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+}
+
+[data-sfnxt-scope="true"] {
+  min-height: 100vh;
+  background-color: var(--surface-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-feature-settings: var(--font-features);
+  font-size: 14.5px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  outline: var(--sfnxt-focus-w) solid var(--sfnxt-focus);
+  outline-offset: var(--sfnxt-focus-gap);
+}
+
+/* Reduced motion support (both explicit preference toggle and OS media query) */
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   Tier 2 & 3 Extensions: On-Surface Pairs, 3:1 Control Borders, State Layers,
+   Layout Measures, Component Roles, Optical Pill Geometry, Opalescent
+   Materials, and Accessible Chart Series (ported from aiforce-ui + Next PA)
+   ========================================================================== */
+:root,
+[data-skin],
+[data-mode],
+[data-theme],
+[data-pal],
+[data-elev],
+[data-scheme-island] {
+  /* On-surface ink pairs (so rails, topbars, settings nav, and inverted surfaces keep contrast) */
+  --sfnxt-rail-bg: var(--sfnxt-shell);
+  --sfnxt-rail-fg: var(--sfnxt-fg-shell);
+  --sfnxt-rail-muted: var(--sfnxt-fg-shell-muted);
+  --sfnxt-rail-hover: color-mix(in srgb, var(--sfnxt-rail-fg) 8%, transparent);
+  --sfnxt-rail-active: color-mix(in srgb, var(--sfnxt-rail-fg) 14%, transparent);
+
+  --sfnxt-topbar-bg: var(--sfnxt-card);
+  --sfnxt-topbar-fg: var(--sfnxt-fg);
+  --sfnxt-topbar-line: var(--sfnxt-line);
+
+  --sfnxt-settings-nav-bg: transparent;
+  --sfnxt-settings-nav-fg: var(--sfnxt-fg-2);
+  --sfnxt-settings-nav-active-bg: var(--sfnxt-soft);
+  --sfnxt-settings-nav-active-fg: var(--sfnxt-fg);
+
+  --sfnxt-inv-bg: var(--sfnxt-fg);
+  --sfnxt-inv-fg: var(--sfnxt-card);
+  --sfnxt-inv-muted: color-mix(in srgb, var(--sfnxt-inv-fg) 72%, transparent);
+  --sfnxt-inv-focus: var(--sfnxt-focus-shell);
+  --sfnxt-inv-status-ok: #45c65a;
+  --sfnxt-inv-status-warn: #fe9339;
+  --sfnxt-inv-status-risk: #ff6b6b;
+
+  /* 3:1 non-text control borders (checkbox, radio, switch track, inputs) */
+  --sfnxt-control-border: color-mix(in srgb, var(--sfnxt-fg) 38%, transparent);
+  --sfnxt-control-border-hover: color-mix(in srgb, var(--sfnxt-fg) 56%, transparent);
+  --sfnxt-control-border-checked: var(--action-primary-bg);
+
+  /* Explicit interaction state layers (hover < pressed < selected) */
+  --sfnxt-state-hover: color-mix(in srgb, var(--sfnxt-fg) 5%, transparent);
+  --sfnxt-state-pressed: color-mix(in srgb, var(--sfnxt-fg) 10%, transparent);
+  --sfnxt-state-selected: color-mix(in srgb, var(--action-primary-bg) 11%, transparent);
+  --sfnxt-state-selected-hover: color-mix(in srgb, var(--action-primary-bg) 16%, transparent);
+  --sfnxt-state-selected-pressed: color-mix(in srgb, var(--action-primary-bg) 22%, transparent);
+
+  /* Search match highlight (stays in accent family) */
+  --sfnxt-search-match-bg: color-mix(in srgb, var(--action-primary-bg) 18%, transparent);
+  --sfnxt-search-match-fg: var(--sfnxt-fg);
+
+  /* Layout measures & named column widths */
+  --sfnxt-measure-prose: 66ch;
+  --sfnxt-measure-form: 560px;
+  --sfnxt-measure-narrow: 420px;
+  --sfnxt-measure-wide: 1120px;
+  --sfnxt-aside-w: 320px;
+  --sfnxt-aside-gap: 24px;
+  --sfnxt-key-col-w: 140px;
+
+  /* Component-role geometry tokens */
+  --sfnxt-row-h: 40px;
+  --sfnxt-row-h-sm: 32px;
+  --sfnxt-badge-h: 22px;
+  --sfnxt-check-size: 16px;
+  --sfnxt-meter-h: 8px;
+  --sfnxt-track-h: 6px;
+  --sfnxt-stat-value-fs: 26px;
+  --sfnxt-datepick-cell: 32px;
+  --sfnxt-target-min: 36px;
+
+  /* Optical pill button geometry (concentric icon radius & corner compensation) */
+  --sfnxt-pill-pad-x: 14px;
+  --sfnxt-pill-icon-pad: 10px;
+  --sfnxt-pill-icon-gap: 6px;
+
+  /* Opalescent featured material (Next + PA handoff) */
+  --sfnxt-opalescent-bg: linear-gradient(
+    135deg,
+    var(--sfnxt-card) 0%,
+    color-mix(in srgb, var(--blue) 7%, var(--sfnxt-card)) 55%,
+    color-mix(in srgb, var(--violet) 8%, var(--sfnxt-card)) 100%
+  );
+  --sfnxt-opalescent-border: color-mix(in srgb, var(--violet) 22%, var(--sfnxt-line));
+  --sfnxt-opalescent-shadow: 0 8px 24px -16px color-mix(in srgb, var(--sfnxt-fg) 18%, transparent);
+
+  /* Accessible 8-series chart & D3 palette (derived from active palette hues) */
+  --sfnxt-chart-1: var(--blue);
+  --sfnxt-chart-2: var(--teal);
+  --sfnxt-chart-3: var(--violet);
+  --sfnxt-chart-4: var(--amber);
+  --sfnxt-chart-5: var(--green);
+  --sfnxt-chart-6: var(--rose);
+  --sfnxt-chart-7: color-mix(in oklab, var(--blue) 58%, var(--violet) 42%);
+  --sfnxt-chart-8: color-mix(in oklab, var(--teal) 56%, var(--green) 44%);
+  --sfnxt-chart-grid: color-mix(in srgb, var(--sfnxt-fg) 11%, transparent);
+  --sfnxt-chart-axis: var(--sfnxt-fg-3);
+  --sfnxt-chart-crosshair: color-mix(in srgb, var(--sfnxt-fg) 26%, transparent);
+  --sfnxt-chart-tooltip-bg: var(--surface-panel);
+  --sfnxt-chart-tooltip-fg: var(--text-primary);
+  --sfnxt-chart-tooltip-border: var(--border-strong);
+
+  /* Code & diff surfaces */
+  --sfnxt-code-bg: var(--sfnxt-well);
+  --sfnxt-code-border: var(--sfnxt-line);
+  --sfnxt-diff-add-bg: color-mix(in srgb, var(--status-success) 12%, transparent);
+  --sfnxt-diff-add-fg: var(--status-success);
+  --sfnxt-diff-del-bg: color-mix(in srgb, var(--sfnxt-risk) 12%, transparent);
+  --sfnxt-diff-del-fg: var(--sfnxt-risk);
+
+  /* Data provenance tints */
+  --sfnxt-origin-live: var(--status-success);
+  --sfnxt-origin-sample: var(--violet);
+  --sfnxt-origin-stale: var(--status-warning);
+  --sfnxt-origin-cached: var(--blue);
+
+  /* WordReveal choreography tokens */
+  --sfnxt-reveal-duration: 460ms;
+  --sfnxt-reveal-stagger: 28ms;
+  --sfnxt-reveal-distance: 0.2em;
+}
+
+/* Compact density overrides */
+[data-density="compact"] {
+  --sfnxt-row-h: 32px;
+  --sfnxt-row-h-sm: 28px;
+  --sfnxt-s-16: 12px;
+  --sfnxt-s-20: 14px;
+  --sfnxt-s-24: 18px;
+  --sfnxt-stat-value-fs: 22px;
+  --sfnxt-target-min: 32px;
+}
+
+/* Showcase & backwards-compatible semantic aliases */
+:root,
+[data-skin],
+[data-mode],
+[data-theme],
+[data-pal],
+[data-elev],
+[data-scheme-island] {
+  --sfnxt-line-strong: var(--sfnxt-line-2);
+  --sfnxt-shadow-xs: 0 1px 2px color-mix(in srgb, var(--sfnxt-fg) 8%, transparent);
+  --sfnxt-shadow-card: var(--sfnxt-e-1);
+  --sfnxt-shell-line: color-mix(in srgb, var(--sfnxt-fg-shell) 12%, transparent);
+  --sfnxt-r-sm: var(--sfnxt-r-key);
+  --sfnxt-z-popover: var(--sfnxt-z-pop);
+  --sfnxt-on-cobalt: var(--sfnxt-cobalt-on);
+  --surface-canvas: var(--sfnxt-work);
+  --action-primary: var(--action-primary-bg);
+  --status-risk: var(--sfnxt-risk);
+}
+
+/* Dark-mode scrim & native form control color-scheme (applies to every skin & scoped portal) */
+[data-mode="dark"],
+[data-theme="dark"] {
+  color-scheme: dark;
+  --sfnxt-scrim: rgba(0, 0, 0, 0.68);
+}
+
+/* Bare dark-mode fallback when data-mode="dark" / data-theme="dark" is set without data-skin */
+[data-mode="dark"]:not([data-skin]),
+[data-theme="dark"]:not([data-skin]) {
+  --bg: #0a0c0e;
+  --panel: #0e1113;
+  --raise: #15181a;
+  --hover: #1d2124;
+  --line: #1b1f22;
+  --line2: #262b2f;
+  --fg: #eceef0;
+  --fg2: #b3bcc5;
+  --mute: #8a939c;
+  --dim: #5f6a72;
+  --blue: #a7bedb;
+  --green: #8fbfa3;
+  --amber: #d6b98c;
+  --violet: #b9b0d9;
+  --rose: #d4a5a5;
+  --teal: #93c4c4;
+  --glass: rgba(14, 17, 19, 0.88);
+  --card-bd: #1b1f22;
+  --card-sh: none;
+  --shadow-menu: 0 16px 48px rgba(0, 0, 0, 0.36);
+  --shadow-overlay: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 30px 80px -24px rgba(0, 0, 0, 0.56);
+  --lg-fill: linear-gradient(180deg, rgba(34, 40, 48, 0.46), rgba(16, 19, 24, 0.38));
+  --lg-edge: rgba(255, 255, 255, 0.14);
+  --lg-rim: rgba(255, 255, 255, 0.32);
+  --lg-in: inset 0 1px 0.5px rgba(255, 255, 255, 0.32), inset 0 -1px 0.5px rgba(255, 255, 255, 0.1);
+  --lg-sh: 0 1px 1px rgba(0, 0, 0, 0.22), 0 8px 18px -6px rgba(0, 0, 0, 0.42), 0 40px 84px -18px rgba(0, 0, 0, 0.72);
+  --sfnxt-shell: #0e1113;
+  --sfnxt-shell-2: #15181a;
+  --sfnxt-shell-3: #1d2124;
+  --sfnxt-on: #eceef0;
+  --sfnxt-on-2: #8a939c;
+}

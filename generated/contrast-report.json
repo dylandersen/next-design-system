@@ -1,0 +1,619 @@
+{
+  "generatedAt": "2026-11-29T17:06:21.296Z",
+  "totalChecks": 60,
+  "failures": 0,
+  "results": [
+    {
+      "skin": "next",
+      "mode": "light",
+      "checks": [
+        {
+          "id": "fg-on-card",
+          "label": "Primary ink on card",
+          "fg": "#171717",
+          "bg": "#ffffff",
+          "ratio": 17.93,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "fg2-on-card",
+          "label": "Secondary ink on card",
+          "fg": "#525252",
+          "bg": "#ffffff",
+          "ratio": 7.81,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "fg3-on-page",
+          "label": "Muted ink on page",
+          "fg": "#6b6b6b",
+          "bg": "#f6f3ee",
+          "ratio": 4.81,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "primary-btn",
+          "label": "Primary button label",
+          "fg": "#ffffff",
+          "bg": "#171717",
+          "ratio": 17.93,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "rail-ink",
+          "label": "Navigation rail ink",
+          "fg": "#f5f5f5",
+          "bg": "#171717",
+          "ratio": 16.44,
+          "min": 4.5,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "skin": "next",
+      "mode": "dark",
+      "checks": [
+        {
+          "id": "fg-on-card",
+          "label": "Primary ink on card",
+          "fg": "#f3f3f3",
+          "bg": "#1c1c1c",
+          "ratio": 15.36,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "fg2-on-card",
+          "label": "Secondary ink on card",
+          "fg": "#b8b8b8",
+          "bg": "#1c1c1c",
+          "ratio": 8.59,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "fg3-on-page",
+          "label": "Muted ink on page",
+          "fg": "#949494",
+          "bg": "#141414",
+          "ratio": 6.07,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "primary-btn",
+          "label": "Primary button label",
+          "fg": "#141414",
+          "bg": "#f3f3f3",
+          "ratio": 16.6,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "rail-ink",
+          "label": "Navigation rail ink",
+          "fg": "#f3f3f3",
+          "bg": "#111111",
+          "ratio": 17.02,
+          "min": 4.5,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "skin": "pa",
+      "mode": "light",
+      "checks": [
+        {
+          "id": "fg-on-card",
+          "label": "Primary ink on card",
+          "fg": "#1c2024",
+          "bg": "#ffffff",
+          "ratio": 16.39,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "fg2-on-card",
+          "label": "Secondary ink on card",
+          "fg": "#444952",
+          "bg": "#ffffff",
+          "ratio": 9.05,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "fg3-on-page",
+          "label": "Muted ink on page",
+          "fg": "#60646c",
+          "bg": "#f6f5f8",
+          "ratio": 5.47,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "primary-btn",
+          "label": "Primary button label",
+          "fg": "#ffffff",
+          "bg": "#0176d3",
+          "ratio": 4.63,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "rail-ink",
+          "label": "Navigation rail ink",
+          "fg": "#1c2024",
+          "bg": "#edf0f7",
+          "ratio": 14.36,
+          "min": 4.5,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "skin": "pa",
+      "mode": "dark",
+      "checks": [
+        {
+          "id": "fg-on-card",
+          "label": "Primary ink on card",
+          "fg": "#e0e8f1",
+          "bg": "#1c2938",
+          "ratio": 11.93,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "fg2-on-card",
+          "label": "Secondary ink on card",
+          "fg": "#c2d1e0",
+          "bg": "#1c2938",
+          "ratio": 9.48,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "fg3-on-page",
+          "label": "Muted ink on page",
+          "fg": "#a1b1c3",
+          "bg": "#101a27",
+          "ratio": 8,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "primary-btn",
+          "label": "Primary button label",
+          "fg": "#0b1929",
+          "bg": "#7fc8ff",
+          "ratio": 9.79,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "rail-ink",
+          "label": "Navigation rail ink",
+          "fg": "#e0e8f1",
+          "bg": "#172331",
+          "ratio": 12.85,
+          "min": 4.5,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "skin": "obsidian",
+      "mode": "light",
+      "checks": [
+        {
+          "id": "fg-on-card",
+          "label": "Primary ink on card",
+          "fg": "#111318",
+          "bg": "#ffffff",
+          "ratio": 18.58,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "fg2-on-card",
+          "label": "Secondary ink on card",
+          "fg": "#454a57",
+          "bg": "#ffffff",
+          "ratio": 8.86,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "fg3-on-page",
+          "label": "Muted ink on page",
+          "fg": "#616878",
+          "bg": "#f4f6fa",
+          "ratio": 5.16,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "primary-btn",
+          "label": "Primary button label",
+          "fg": "#ffffff",
+          "bg": "#111318",
+          "ratio": 18.58,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "rail-ink",
+          "label": "Navigation rail ink",
+          "fg": "#111318",
+          "bg": "#eef1f6",
+          "ratio": 16.41,
+          "min": 4.5,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "skin": "obsidian",
+      "mode": "dark",
+      "checks": [
+        {
+          "id": "fg-on-card",
+          "label": "Primary ink on card",
+          "fg": "#f2f4f8",
+          "bg": "#14161d",
+          "ratio": 16.41,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "fg2-on-card",
+          "label": "Secondary ink on card",
+          "fg": "#b4bccb",
+          "bg": "#14161d",
+          "ratio": 9.46,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "fg3-on-page",
+          "label": "Muted ink on page",
+          "fg": "#8f98aa",
+          "bg": "#0b0c10",
+          "ratio": 6.74,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "primary-btn",
+          "label": "Primary button label",
+          "fg": "#0b0c10",
+          "bg": "#f2f4f8",
+          "ratio": 17.75,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "rail-ink",
+          "label": "Navigation rail ink",
+          "fg": "#f2f4f8",
+          "bg": "#0f1117",
+          "ratio": 17.14,
+          "min": 4.5,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "skin": "slds",
+      "mode": "light",
+      "checks": [
+        {
+          "id": "fg-on-card",
+          "label": "Primary ink on card",
+          "fg": "#181818",
+          "bg": "#ffffff",
+          "ratio": 17.76,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "fg2-on-card",
+          "label": "Secondary ink on card",
+          "fg": "#444444",
+          "bg": "#ffffff",
+          "ratio": 9.74,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "fg3-on-page",
+          "label": "Muted ink on page",
+          "fg": "#5c5c5c",
+          "bg": "#edf0f7",
+          "ratio": 5.86,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "primary-btn",
+          "label": "Primary button label",
+          "fg": "#ffffff",
+          "bg": "#0176d3",
+          "ratio": 4.63,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "rail-ink",
+          "label": "Navigation rail ink",
+          "fg": "#ffffff",
+          "bg": "#032d60",
+          "ratio": 13.56,
+          "min": 4.5,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "skin": "slds",
+      "mode": "dark",
+      "checks": [
+        {
+          "id": "fg-on-card",
+          "label": "Primary ink on card",
+          "fg": "#eef3f9",
+          "bg": "#172234",
+          "ratio": 14.32,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "fg2-on-card",
+          "label": "Secondary ink on card",
+          "fg": "#bcc9d9",
+          "bg": "#172234",
+          "ratio": 9.5,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "fg3-on-page",
+          "label": "Muted ink on page",
+          "fg": "#95a7bd",
+          "bg": "#0f1724",
+          "ratio": 7.31,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "primary-btn",
+          "label": "Primary button label",
+          "fg": "#071a30",
+          "bg": "#5eb4ff",
+          "ratio": 7.88,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "rail-ink",
+          "label": "Navigation rail ink",
+          "fg": "#ffffff",
+          "bg": "#032d60",
+          "ratio": 13.56,
+          "min": 4.5,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "skin": "colourfield",
+      "mode": "light",
+      "checks": [
+        {
+          "id": "fg-on-card",
+          "label": "Primary ink on card",
+          "fg": "#1b1917",
+          "bg": "#ffffff",
+          "ratio": 17.53,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "fg2-on-card",
+          "label": "Secondary ink on card",
+          "fg": "#4c4741",
+          "bg": "#ffffff",
+          "ratio": 9.19,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "fg3-on-page",
+          "label": "Muted ink on page",
+          "fg": "#666059",
+          "bg": "#f7f4ee",
+          "ratio": 5.66,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "primary-btn",
+          "label": "Primary button label",
+          "fg": "#ffffff",
+          "bg": "#274c77",
+          "ratio": 8.8,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "rail-ink",
+          "label": "Navigation rail ink",
+          "fg": "#1b1917",
+          "bg": "#efeae0",
+          "ratio": 14.62,
+          "min": 4.5,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "skin": "colourfield",
+      "mode": "dark",
+      "checks": [
+        {
+          "id": "fg-on-card",
+          "label": "Primary ink on card",
+          "fg": "#f5f0e8",
+          "bg": "#221f1c",
+          "ratio": 14.45,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "fg2-on-card",
+          "label": "Secondary ink on card",
+          "fg": "#c4bcb1",
+          "bg": "#221f1c",
+          "ratio": 8.73,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "fg3-on-page",
+          "label": "Muted ink on page",
+          "fg": "#9f968a",
+          "bg": "#171513",
+          "ratio": 6.25,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "primary-btn",
+          "label": "Primary button label",
+          "fg": "#121a24",
+          "bg": "#8fb4dc",
+          "ratio": 8.12,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "rail-ink",
+          "label": "Navigation rail ink",
+          "fg": "#f5f0e8",
+          "bg": "#1c1916",
+          "ratio": 15.43,
+          "min": 4.5,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "skin": "spectrum",
+      "mode": "light",
+      "checks": [
+        {
+          "id": "fg-on-card",
+          "label": "Primary ink on card",
+          "fg": "#151515",
+          "bg": "#ffffff",
+          "ratio": 18.26,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "fg2-on-card",
+          "label": "Secondary ink on card",
+          "fg": "#4a4a4a",
+          "bg": "#ffffff",
+          "ratio": 8.86,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "fg3-on-page",
+          "label": "Muted ink on page",
+          "fg": "#666666",
+          "bg": "#f8f7f4",
+          "ratio": 5.36,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "primary-btn",
+          "label": "Primary button label",
+          "fg": "#ffffff",
+          "bg": "#151515",
+          "ratio": 18.26,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "rail-ink",
+          "label": "Navigation rail ink",
+          "fg": "#151515",
+          "bg": "#f0eee9",
+          "ratio": 15.75,
+          "min": 4.5,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "skin": "spectrum",
+      "mode": "dark",
+      "checks": [
+        {
+          "id": "fg-on-card",
+          "label": "Primary ink on card",
+          "fg": "#f2f2f2",
+          "bg": "#1b1b1b",
+          "ratio": 15.39,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "fg2-on-card",
+          "label": "Secondary ink on card",
+          "fg": "#b8b8b8",
+          "bg": "#1b1b1b",
+          "ratio": 8.68,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "fg3-on-page",
+          "label": "Muted ink on page",
+          "fg": "#949494",
+          "bg": "#121212",
+          "ratio": 6.18,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "primary-btn",
+          "label": "Primary button label",
+          "fg": "#121212",
+          "bg": "#f2f2f2",
+          "ratio": 16.73,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "id": "rail-ink",
+          "label": "Navigation rail ink",
+          "fg": "#f2f2f2",
+          "bg": "#161616",
+          "ratio": 16.16,
+          "min": 4.5,
+          "pass": true
+        }
+      ]
+    }
+  ]
+}
