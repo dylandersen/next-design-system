@@ -70,11 +70,14 @@
     }
   },
   "files": [
+    "src/",
     "dist/",
     "cli/",
     "contract/",
     "generated/",
     "docs/",
+    "scripts/",
+    "tsconfig.json",
     "README.md",
     "AGENTS.md"
   ],
